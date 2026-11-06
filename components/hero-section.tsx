@@ -11,7 +11,6 @@ const heroSlides = [
   imageUrl("hero/slides/slide3.png"),
   imageUrl("hero/slides/slide4.png"),
   imageUrl("hero/slides/slide5.png"),
-  imageUrl("hero/slides/slide6.png"),
   imageUrl("hero/slides/slide7.png"),
   imageUrl("hero/slides/slide8.png"),
 ];
