@@ -2,6 +2,7 @@ import { HeroSection } from "@/components/hero-section";
 import { FaqSection } from "@/components/faq-section";
 import { ImpactSection } from "@/components/impact-section";
 import { LazyVideo } from "@/components/lazy-video";
+import { videoUrl } from "@/lib/media";
 import { LoadableImage } from "@/components/loadable-image";
 import { BookingWidget } from "@/components/booking/BookingWidget";
 import { SiteFooter } from "@/components/site-footer";
@@ -38,7 +39,7 @@ export default function Home() {
                 muted
                 playsInline
                 preload="metadata"
-                src="https://res.cloudinary.com/l7fgvttd/video/upload/v1783963886/cinemora/videos/vsl/vsl-video.mp4"
+                src={videoUrl("vsl/vsl-video.mp4")}
                 toggleMuteOnClick
               />
             </div>

@@ -2248,7 +2248,8 @@ img[data-loaded="true"] {
     box-shadow 260ms ease;
 }
 
-.work-carousel-card-long-form .work-card-media {
+.work-carousel-card-long-form .work-card-media,
+.work-carousel-card-talking-head .work-card-media {
   aspect-ratio: 16 / 9;
 }
 

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { RollingLink, RollingText } from "@/components/rolling-link";
+import { imageUrl } from "@/lib/media";
 
 const navigation = [
   { href: "#top", label: "Home" },
@@ -65,7 +66,7 @@ export function SiteHeader() {
         <a className="brand" href="#top" aria-label="Cinemora Studios home">
           <Image
             className="brand-mark"
-            src="https://res.cloudinary.com/l7fgvttd/image/upload/v1783963296/cinemora/images/branding/cinemora-logo.png"
+            src={imageUrl("branding/cinemora-logo.png")}
             alt="Cinemora Studios"
             width={300}
             height={300}
@@ -87,7 +88,7 @@ export function SiteHeader() {
         >
           <Image
             className="menu-icon"
-            src="https://res.cloudinary.com/l7fgvttd/image/upload/v1783963297/cinemora/images/branding/menu-lines.png"
+            src={imageUrl("branding/menu-lines.png")}
             alt="Open navigation menu"
             width={96}
             height={96}

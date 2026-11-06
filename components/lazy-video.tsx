@@ -16,6 +16,7 @@ type LazyVideoProps = Omit<
   preload?: VideoHTMLAttributes<HTMLVideoElement>["preload"];
   restartOnHover?: boolean;
   deliveryWidth?: number;
+  poster?: string;
   src: string;
   toggleMuteOnClick?: boolean;
 };
@@ -26,7 +27,8 @@ export function LazyVideo({
   muteOnExit = false,
   preload = "metadata",
   restartOnHover = false,
-  deliveryWidth = 720,
+  deliveryWidth: _deliveryWidth = 720,
+  poster: explicitPoster,
   src,
   toggleMuteOnClick = false,
   ...videoProps
@@ -40,8 +42,8 @@ export function LazyVideo({
   const isMutedRef = useRef(isMuted);
   const hasShownIntroHintRef = useRef(false);
   const effectiveMuted = toggleMuteOnClick ? isMuted : Boolean(muted);
-  const deliverySrc = optimizeVideoUrl(src, deliveryWidth);
-  const posterSrc = getVideoPosterUrl(src, deliveryWidth);
+  const deliverySrc = src;
+  const posterSrc = explicitPoster;
 
   useEffect(() => {
     isMutedRef.current = isMuted;
@@ -199,26 +201,3 @@ export function LazyVideo({
   );
 }
 
-function optimizeVideoUrl(src: string, width: number) {
-  if (!src.includes("res.cloudinary.com") || !src.includes("/video/upload/")) {
-    return src;
-  }
-
-  return src.replace(
-    "/video/upload/",
-    `/video/upload/f_auto,q_auto:eco,vc_auto,w_${width}/`,
-  );
-}
-
-function getVideoPosterUrl(src: string, width: number) {
-  if (!src.includes("res.cloudinary.com") || !src.includes("/video/upload/")) {
-    return undefined;
-  }
-
-  return src
-    .replace(
-      "/video/upload/",
-      `/video/upload/so_0,f_webp,q_auto:eco,w_${width}/`,
-    )
-    .replace(/\.mp4(?:\?.*)?$/i, ".webp");
-}
