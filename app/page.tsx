@@ -1,6 +1,6 @@
 import { HeroSection } from "@/components/hero-section";
 import { FaqSection } from "@/components/faq-section";
-import { ImpactSection } from "@/components/impact-section";
+import { ProofLedger } from "@/components/proof-ledger";
 import { LazyVideo } from "@/components/lazy-video";
 import { videoUrl } from "@/lib/media";
 import { LoadableImage } from "@/components/loadable-image";
@@ -10,11 +10,105 @@ import { SiteHeader } from "@/components/site-header";
 import { TestimonialsSection } from "@/components/testimonials-section";
 import { ProjectShowcase, WorkCarousel } from "@/components/work-showcase";
 import { OfferSection } from "@/components/offer-section";
+import { OfferPaths } from "@/components/offer-paths";
+import { OfferPrompt } from "@/components/offer-prompt";
+import { offers } from "@/lib/offers";
 import { bookingConfig } from "@/lib/booking/config";
+
+const homeSchema = { "@context": "https://schema.org", "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.cinemorastudios.agency/#services",
+      name: "Brand Growth, Content, Web Development and AI Systems",
+      provider: { "@id": "https://www.cinemorastudios.agency/#business" },
+      areaServed: "Worldwide",
+      serviceType: [
+        "Personal Branding",
+        "Content Strategy",
+        "Video Production",
+        "Web Development",
+        "AI Automation",
+      ],
+      // The two productised offers, so each landing page is discoverable from
+      // the home page's structured data as well as its links.
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Productised offers",
+        itemListElement: offers.map((offer) => ({
+          "@type": "Offer",
+          url: `https://www.cinemorastudios.agency${offer.href}`,
+          priceCurrency: "USD",
+          price: offer.schema.price,
+          itemOffered: {
+            "@type": "Service",
+            name: offer.schema.name,
+            description: offer.schema.description,
+            url: `https://www.cinemorastudios.agency${offer.href}`,
+            provider: { "@id": "https://www.cinemorastudios.agency/#business" },
+          },
+        })),
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.cinemorastudios.agency/#faqs",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Who will actually be working on our project?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Cinemora leads strategy and creative direction directly, with selected specialists supporting production, design, and delivery when the project scope needs it.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How do you communicate and manage work?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We use clear milestones, regular check-ins, and one shared communication channel so decisions, feedback, and progress stay visible.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What do you need to start working together?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "A clear goal, access to relevant brand materials, and an initial discovery conversation are enough to shape the first plan.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What happens after launch?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We can support refinement, optimization, and ongoing creative work after the first launch or campaign goes live.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can you handle branding, design and development?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Engagements can cover strategy, branding, design, content, and implementation as one connected process.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is the project investment?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Investment depends on scope, timeline, and support level. We provide a clear proposal before work begins.",
+          },
+        },
+      ],
+    },
+  ] };
 
 export default function Home() {
   return (
     <main id="main-content">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema).replace(/</g, "\\u003c") }} />
       <SiteHeader />
 
       <div className="hero-overlap-stack">
@@ -34,7 +128,6 @@ export default function Home() {
                 className="vsl-video"
                 autoPlay
                 loop
-                deliveryWidth={1280}
                 muteOnExit
                 muted
                 playsInline
@@ -47,8 +140,10 @@ export default function Home() {
         </section>
       </div>
 
+      <OfferPaths />
+
       <div className="selected-work-stack-scope">
-        <ImpactSection />
+        <ProofLedger />
         <WorkCarousel />
       </div>
       <TestimonialsSection />
@@ -157,6 +252,7 @@ export default function Home() {
         </div>
       </section>
 
+      <OfferPrompt />
       <SiteFooter />
     </main>
   );

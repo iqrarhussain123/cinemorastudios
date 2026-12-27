@@ -1,5 +1,6 @@
 "use client";
 
+import { useContent, Copy } from "./managed";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { useEffect, useRef } from "react";
@@ -31,11 +32,6 @@ const showcaseBrands = [
     logo: "/images/logos/S FIVE REAL ESTATE.png",
   },
   {
-    name: "Spoken Wines",
-    logo: "/images/logos/SPOKEN-WINES.png",
-    url: "https://spokenwines.com/",
-  },
-  {
     name: "Success School",
     logo: "/images/logos/Success School.png",
     url: "https://www.successschool.io/home",
@@ -52,6 +48,7 @@ const showcaseBrands = [
 ];
 
 export function HeroSection() {
+  const data = useContent("home");
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -130,30 +127,30 @@ export function HeroSection() {
               <span><Image src="/images/clients/Alycia.jpg" alt="Alycia Chapman, Cinemora Studios client" width={36} height={36} /></span>
               <span><Image src="/images/clients/Skylar-Alexis.jpg" alt="Skyler Alexis, Cinemora Studios client" width={36} height={36} /></span>
             </span>
-            <span className="hero-proof-stars">Founder-led</span>
-            <strong>Global delivery</strong>
-            <small>strategy through execution</small>
+            <span className="hero-proof-stars"><Copy page="home" field="badge">Founder-led</Copy></span>
+            <strong><Copy page="home" field="promise">Global delivery</Copy></strong>
+            <small><Copy page="home" field="tagline">strategy through execution</Copy></small>
           </div>
 
           <h1 className="hero-statement" id="hero-title">
-            <span>VISIBILITY</span>
-            <span>THAT SELLS.</span>
+            <span><Copy page="home" field="heading1">VISIBILITY</Copy></span>
+            <span><Copy page="home" field="heading2">THAT SELLS.</Copy></span>
           </h1>
 
           <div className="hero-project-actions">
-            <a className="hero-project-link hero-project-link-primary rolling-trigger" href="/booking" aria-label="Start Your Brand">
-              <RollingText label="Start Your Brand" />
+            <a className="hero-project-link hero-project-link-primary rolling-trigger" href="/booking" aria-label={data.primary || "Start Your Brand"}>
+              <RollingText label={data.primary || "Start Your Brand"} />
             </a>
-            <a className="hero-project-link hero-project-link-secondary rolling-trigger" href="#case-studies" aria-label="See selected work">
-              <RollingText label="See the Work" />
+            <a className="hero-project-link hero-project-link-secondary rolling-trigger" href="#case-studies" aria-label={data.secondary || "See selected work"}>
+              <RollingText label={data.secondary || "See the Work"} />
             </a>
           </div>
         </div>
 
         <div className="hero-reference-copy">
           <p>
-            <span className="hero-copy-line">Brand, content, web, and AI systems</span>
-            <span className="hero-copy-line">built to turn attention into demand.</span>
+            <span className="hero-copy-line"><Copy page="home" field="intro1">Brand, content, web, and AI systems</Copy></span>
+            <span className="hero-copy-line"><Copy page="home" field="intro2">built to turn attention into demand.</Copy></span>
           </p>
           <div className="brand-showcase" aria-label="Brands showcase">
             <div className="brand-carousel">
