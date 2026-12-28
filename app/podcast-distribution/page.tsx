@@ -8,6 +8,7 @@ import Image from "next/image";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { OfferCrosslink } from "@/components/offer-crosslink";
+import { JournalLinks } from "@/components/journal-links";
 import { ScrollCounter } from "@/components/scroll-counter";
 import { VideoPlaceholder, hasPodcastMedia } from "@/components/podcast-distribution/media";
 import { SocialLinks } from "@/components/podcast-distribution/social-links";
@@ -182,6 +183,7 @@ export default function PodcastDistributionPage() {
     </main>
     {/* Outside main: a cross-promotion, and every section inside main keeps
         exactly one apply CTA. */}
+    <JournalLinks topic="podcast" />
     <OfferCrosslink from="podcast-distribution" />
     <SiteFooter applicationHref={APPLICATION_PATH} />
     <PageBehavior /><PodcastTracking view />

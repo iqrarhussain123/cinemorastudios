@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { OfferCrosslink } from "@/components/offer-crosslink";
+import { JournalLinks } from "@/components/journal-links";
 import { ScrollCounter } from "@/components/scroll-counter";
 import { ReelCard } from "@/components/podcast-distribution/reel-card";
 import { founderReels } from "@/lib/podcast-distribution/reels";
@@ -116,6 +117,7 @@ export default function GhostwritingPage() {
     </main>
     {/* Outside main: a cross-promotion, and every section inside main keeps
         exactly one apply CTA. */}
+    <JournalLinks topic="ghostwriting" />
     <OfferCrosslink from="ghostwriting-for-linkedin" />
     <SiteFooter applicationHref={APPLICATION_PATH} applicationLabel={CTA_LABEL} />
     <PageBehavior /><GhostwritingTracking view />
