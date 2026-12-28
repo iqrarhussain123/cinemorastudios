@@ -13,6 +13,7 @@ const navigation = [
   { href: "/podcast-distribution", label: "Podcast Reels" },
   { href: "/ghostwriting-for-linkedin", label: "LinkedIn Posts" },
   { href: "#case-studies", label: "Case Studies" },
+  { href: "/journal", label: "Journal" },
   { href: "#services", label: "Services" },
   { href: "/booking", label: "Book a Call" },
 ];

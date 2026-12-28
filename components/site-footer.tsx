@@ -10,6 +10,7 @@ const footerColumns = [
       { href: "/ghostwriting-for-linkedin", label: "LinkedIn ghostwriting" },
       { href: "/podcast-distribution", label: "Podcast marketing" },
       { href: "#case-studies", label: "Selected Work" },
+      { href: "/journal", label: "Journal" },
       { href: "#contact", label: "About the Founder" },
       { href: "/booking", label: "Book a Call" },
     ],
