@@ -5,8 +5,16 @@
 // To change or end the promotion, edit PROMO below — nothing else needs touching.
 
 export const PROMO = {
-  /** Last day of the promotion, inclusive. Set to null to switch it off everywhere. */
-  endsOn: "2027-04-30" as string | null,
+  /**
+   * Last day of a time-limited promotion, inclusive. Null switches it off
+   * everywhere.
+   *
+   * Off until there is a real one to announce. A date-limited promotion was
+   * previously shown with prices that had not been agreed; the reduced rate on
+   * ghostwriting is a founding-client rate, not a deadline, and the podcast
+   * offer has no reduced rate at all.
+   */
+  endsOn: null as string | null,
   label: "Launch pricing",
 };
 
@@ -26,7 +34,9 @@ export type Offer = {
   summary: string;
   proof: { figure: string; label: string }[];
   price: string;
-  promoPrice: string;
+  /** A reduced rate where one genuinely exists, with the condition that earns it. */
+  promoPrice?: string;
+  promoNote?: string;
   freeTrial: string;
   /** Descriptive anchor text — generic "Learn more" links are weaker for SEO. */
   cta: string;
@@ -48,7 +58,7 @@ export const offers: Offer[] = [
       { figure: "17,300", label: "followers for a podcast company" },
     ],
     price: "$2,000/mo",
-    promoPrice: "$1,600/mo",
+    // No reduced rate: the podcast offer has never had one.
     freeTrial: "Send one episode, get 5 reels back tomorrow",
     cta: "See how one episode becomes 40 reels",
     checkoutUrl: "https://whop.com/checkout/plan_VZRCJ7p6Ndeo1",
@@ -71,7 +81,10 @@ export const offers: Offer[] = [
       { figure: "67,000", label: "LinkedIn members reached" },
     ],
     price: "$1,800/mo",
+    // The founding rate already announced on the landing page: the first five
+    // founders keep $1,500 for as long as they stay. Not time-limited.
     promoPrice: "$1,500/mo",
+    promoNote: "for the first 5 founders",
     freeTrial: "First 7 days free",
     cta: "See how 30 minutes becomes 20 posts",
     checkoutUrl: "https://whop.com/checkout/plan_12ccOsxj2xnjo",

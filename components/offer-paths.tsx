@@ -70,8 +70,9 @@ export function OfferPaths() {
                   </a>
 
                   <p className="offer-row-price">
-                    <strong>{deadline ? offer.promoPrice : offer.price}</strong>
-                    {deadline && <s>{offer.price}</s>}
+                    <strong>{offer.promoPrice ?? offer.price}</strong>
+                    {offer.promoPrice && <s>{offer.price}</s>}
+                    {offer.promoNote && <em>{offer.promoNote}</em>}
                     <span>{offer.freeTrial}</span>
                     {/* Secondary on purpose: the free trial is the way in, so
                         checkout is for someone who has already decided. */}

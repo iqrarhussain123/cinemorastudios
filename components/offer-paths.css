@@ -181,6 +181,10 @@
 
 .offer-row-price s { color: #7f9478; font-size: 0.86rem; }
 
+/* The condition that earns the reduced rate, so the discount is never a
+   bare number without the reason attached. */
+.offer-row-price em { font-style: normal; color: var(--op-sage); font-size: 0.8rem; }
+
 .offer-row-price span {
   flex-basis: 100%;
   margin-top: 5px;

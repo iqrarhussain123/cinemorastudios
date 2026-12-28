@@ -85,7 +85,7 @@ export function OfferPrompt() {
               <span className="offer-prompt-body">
                 <span className="offer-prompt-name">{offer.eyebrow}</span>
                 <span className="offer-prompt-line">
-                  <span className="offer-prompt-price">{deadline ? offer.promoPrice : offer.price}</span>
+                  <span className="offer-prompt-price">{offer.promoPrice ?? offer.price}</span>
                   <span className="offer-prompt-trial">{offer.freeTrial}</span>
                 </span>
               </span>
