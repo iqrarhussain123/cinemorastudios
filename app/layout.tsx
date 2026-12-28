@@ -1,4 +1,5 @@
 import { SiteInsights } from "@/components/site-insights";
+import { WhopAnalytics } from "@/components/whop-analytics";
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import { ScrollProgress } from "@/components/scroll-progress";
@@ -195,6 +196,7 @@ export default function RootLayout({
         <SectionReveal />
         {children}
         <SiteInsights />
+        <WhopAnalytics />
       </body>
     </html>
   );
