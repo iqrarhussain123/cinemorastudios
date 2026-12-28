@@ -10,6 +10,64 @@ const routes = {
   "/ghostwriting-for-linkedin": ["ghost", "reels"],
 };
 const safeJson = (v) => JSON.stringify(v).replaceAll("<", "\\u003c");
+
+/**
+ * Structured data for a published page.
+ *
+ * Two audiences read this rather than the prose: search engines deciding
+ * whether to show a rich result, and AI assistants deciding what the page
+ * authoritatively says. The FAQ blocks an author writes are the most
+ * citable thing on the page, so they are mirrored into FAQPage markup
+ * instead of being left as plain headings.
+ */
+function schemaFor(path, data) {
+  const url = origin + path;
+  const graph = [
+    {
+      "@type": "Article",
+      "@id": url + "#article",
+      headline: data.title,
+      description: data.description,
+      url,
+      inLanguage: "en",
+      isAccessibleForFree: true,
+      author: { "@type": "Person", name: "Iqrar Hussain", url: origin },
+      publisher: {
+        "@type": "Organization",
+        name: "Cinemora Studios",
+        url: origin,
+      },
+      mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Cinemora Studios", item: origin },
+        { "@type": "ListItem", position: 2, name: "Journal", item: origin + "/journal" },
+        { "@type": "ListItem", position: 3, name: data.title, item: url },
+      ],
+    },
+  ];
+
+  // A faq block carries the question in text and the answer in caption.
+  const faqs = (data.blocks || []).filter(
+    (b) => b.type === "faq" && !b.hidden && b.text && b.caption,
+  );
+  if (faqs.length) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": url + "#faq",
+      mainEntity: faqs.map((b) => ({
+        "@type": "Question",
+        name: b.text,
+        acceptedAnswer: { "@type": "Answer", text: b.caption },
+      })),
+    });
+  }
+
+  return safeJson({ "@context": "https://schema.org", "@graph": graph });
+}
+
 function article(path, data, preview, listing = "") {
   const title = e(data.title),
     description = e(data.description);
@@ -25,7 +83,14 @@ function article(path, data, preview, listing = "") {
       title +
       '"><meta property="og:description" content="' +
       description +
-      '"><link rel="stylesheet" href="/journal.css"></head><body><header><a href="/">Cinemora Studios</a><a href="/booking">Book a call ↗</a></header><main><small>' +
+      '"><link rel="stylesheet" href="/journal.css">' +
+      // Previews are private and noindex, so they get no structured data.
+      (preview
+        ? ""
+        : '<script type="application/ld+json">' +
+          schemaFor(path, data) +
+          "</script>") +
+      '</head><body><header><a href="/">Cinemora Studios</a><a href="/booking">Book a call ↗</a></header><main><small>' +
       (preview
         ? "Private preview"
         : path.startsWith("/journal")

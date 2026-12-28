@@ -19,7 +19,9 @@
 - Founder and Creative Director: Iqrar Hussain
 - LinkedIn: https://www.linkedin.com/in/cinemorastudios
 - Company LinkedIn: https://www.linkedin.com/company/cinemora-studios
-- Locations: Office No. 203, Jenan Abn Ul Fazl Plaza, Shamsabad, Rawalpindi, Pakistan; 2105 Commerce St, Dallas, TX 75201, United States
+- Location: 2105 Commerce St, Dallas, TX 75201, United States
+- Serves: United States, Australia, and the Gulf
+- Currency: all pricing in US dollars (USD)
 
 ## Core services
 
@@ -56,6 +58,21 @@ A: Yes. Engagements can cover strategy, branding, design, content, and implement
 Q: What is the project investment?
 A: Investment depends on scope, timeline, and support level. A clear proposal is provided before work begins.
 
+## Journal
+
+Articles answering the questions founders ask before buying. Each is written
+from first-hand experience running these services, and states real prices
+rather than ranges.
+
+- [What a LinkedIn ghostwriter actually costs](https://www.cinemorastudios.agency/journal/what-a-linkedin-ghostwriter-costs): what drives ghostwriting price, and Cinemora's own rates.
+- [How much does podcast editing cost?](https://www.cinemorastudios.agency/journal/how-much-does-podcast-editing-cost): the difference between audio editing and clipping, and how to tell which you need.
+- [How to turn one podcast episode into short clips](https://www.cinemorastudios.agency/journal/turn-a-podcast-into-short-clips): cutting for hooks rather than highlights; DIY, AI tools and paying someone compared.
+- [Why your podcast clips get no views](https://www.cinemorastudios.agency/journal/why-podcast-clips-get-no-views): four specific causes and how to fix them without spending more.
+- [What should a founder actually post on LinkedIn?](https://www.cinemorastudios.agency/journal/what-should-a-founder-post-on-linkedin): four post shapes that work, and what to avoid.
+- [How to actually get clients from LinkedIn](https://www.cinemorastudios.agency/journal/how-to-get-clients-from-linkedin): profile, proof, and the low-commitment offer most founders skip.
+
+Index: https://www.cinemorastudios.agency/journal
+
 ## Legal
 
 - Privacy Policy: https://www.cinemorastudios.agency/privacy-policy
@@ -64,6 +81,5 @@ A: Investment depends on scope, timeline, and support level. A clear proposal is
 ## Contact
 
 - Email: iqrar@cinemorastudios.agency
-- Phone (Pakistan / WhatsApp): +92 336 0599017
-- Phone (United States / WhatsApp): +1 928 393 6284
+- Phone (WhatsApp): +1 928 393 6284
 - Booking: https://www.cinemorastudios.agency/booking
