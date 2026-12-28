@@ -128,14 +128,19 @@ export function OfferSection() {
                 <li>Platform distribution across 1&ndash;2 channels</li>
                 <li>Monthly performance report</li>
               </ul>
+              {/* Foundation is the only tier under the account's $2,500 card
+                  cap, so it is the only one that can check out directly. */}
               <div className="tier-actions">
                 <a
                   className="conversion-button tier-cta"
-                  href="/booking"
-                  data-insight="foundation-call" onClick={() => track("foundation-call", "booking")}
+                  href="https://whop.com/checkout/plan_XZTXkNTmkZd5s"
+                  data-insight="foundation-checkout" onClick={() => track("foundation-checkout", "checkout")}
                 >
-                  <span>Book a call</span>
+                  <span>Start now</span>
                   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+                </a>
+                <a className="tier-secondary" href="/booking" data-insight="foundation-call" onClick={() => track("foundation-call", "booking")}>
+                  Book a call first
                 </a>
               </div>
             </article>

@@ -73,6 +73,17 @@ export function OfferPaths() {
                     <strong>{deadline ? offer.promoPrice : offer.price}</strong>
                     {deadline && <s>{offer.price}</s>}
                     <span>{offer.freeTrial}</span>
+                    {/* Secondary on purpose: the free trial is the way in, so
+                        checkout is for someone who has already decided. */}
+                    {offer.checkoutUrl && (
+                      <a
+                        className="offer-row-buy"
+                        href={offer.checkoutUrl}
+                        data-insight={`offer-checkout-${offer.slug}`}
+                      >
+                        Skip the trial and start now
+                      </a>
+                    )}
                   </p>
                 </div>
               </div>

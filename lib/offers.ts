@@ -30,6 +30,8 @@ export type Offer = {
   freeTrial: string;
   /** Descriptive anchor text — generic "Learn more" links are weaker for SEO. */
   cta: string;
+  /** Whop checkout. Only set where the price clears the account's $2,500 card cap. */
+  checkoutUrl?: string;
   schema: { name: string; description: string; price: number };
 };
 
@@ -49,6 +51,7 @@ export const offers: Offer[] = [
     promoPrice: "$1,600/mo",
     freeTrial: "Send one episode, get 5 reels back tomorrow",
     cta: "See how one episode becomes 40 reels",
+    checkoutUrl: "https://whop.com/checkout/plan_VZRCJ7p6Ndeo1",
     schema: {
       name: "Podcast marketing and short-form video editing",
       description:
@@ -71,6 +74,7 @@ export const offers: Offer[] = [
     promoPrice: "$1,500/mo",
     freeTrial: "First 7 days free",
     cta: "See how 30 minutes becomes 20 posts",
+    checkoutUrl: "https://whop.com/checkout/plan_12ccOsxj2xnjo",
     schema: {
       name: "LinkedIn ghostwriting for founders",
       description:

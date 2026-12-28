@@ -222,6 +222,22 @@
 
 .offer-row-cta:focus-visible { outline: 3px solid var(--op-sage); outline-offset: 6px; }
 
+.offer-row-buy {
+  flex-basis: 100%;
+  margin-top: 7px;
+  color: var(--op-sage);
+  font-size: 0.78rem;
+  text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 180ms ease;
+}
+
+.offer-row-buy:hover { color: var(--op-cream); }
+.offer-row-buy:focus-visible { outline: 2px solid var(--op-sage); outline-offset: 3px; }
+
+@media (max-width: 900px) { .offer-row-buy { text-align: left; } }
+
 /* ── The step up to the retainers ── */
 .offer-paths-step {
   display: flex;
