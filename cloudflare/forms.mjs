@@ -44,6 +44,61 @@ async function restore(req, env, receipt) {
     return null;
   }
 }
+/**
+ * Idempotency for the mutating form actions.
+ *
+ * Without this, a submission whose response is lost in transit — a flaky
+ * connection, a background tab, a browser retry — books a second meeting and
+ * sends a second notification when the visitor tries again. The client sends
+ * the same nonce on every retry of one attempt, so the second request returns
+ * the first request's answer instead of running the handler twice.
+ *
+ * The row is claimed before the handler runs, not after, so two requests
+ * racing in parallel cannot both pass the check. The loser is told the first
+ * is still in flight rather than being handed an empty response.
+ */
+const REPLAY_WINDOW = 3600000;
+
+async function claim(env, nonce) {
+  const now = Date.now();
+  const taken = await env.INSIGHTS.prepare(
+    "INSERT INTO form_submissions(id,response,created) VALUES(?,'',?) ON CONFLICT(id) DO NOTHING",
+  )
+    .bind(nonce, now)
+    .run();
+  if (taken.meta?.changes) return { fresh: true };
+
+  const prior = await env.INSIGHTS.prepare(
+    "SELECT response FROM form_submissions WHERE id=? AND created>?",
+  )
+    .bind(nonce, now - REPLAY_WINDOW)
+    .first();
+  // No row means the nonce is older than the window; treat it as fresh rather
+  // than refusing a visitor who came back much later.
+  if (!prior) return { fresh: true };
+  return { fresh: false, response: prior.response ? JSON.parse(prior.response) : null };
+}
+
+async function record(env, nonce, data) {
+  await env.INSIGHTS.batch([
+    env.INSIGHTS.prepare("UPDATE form_submissions SET response=? WHERE id=?").bind(
+      JSON.stringify(data),
+      nonce,
+    ),
+    env.INSIGHTS.prepare("DELETE FROM form_submissions WHERE created<=?").bind(
+      Date.now() - REPLAY_WINDOW,
+    ),
+  ]);
+}
+
+/** Release a claim so a genuine failure can be retried rather than wedged. */
+function release(env, nonce) {
+  return env.INSIGHTS.prepare("DELETE FROM form_submissions WHERE id=? AND response=''")
+    .bind(nonce)
+    .run()
+    .catch(() => {});
+}
+
 let previous, privateKey;
 export async function submit(request, env, handlers) {
   const jwk = JSON.parse(env.SUBMISSION_KEY);
@@ -51,7 +106,7 @@ export async function submit(request, env, handlers) {
     const { n, e, kty } = jwk;
     return Response.json({ key: { n, e, kty, alg: algo }, time: Date.now() });
   }
-  let action, payload, reply;
+  let action, payload, reply, nonce;
   try {
     if (previous !== env.SUBMISSION_KEY) {
       privateKey = await importJWK(jwk, algo);
@@ -67,10 +122,14 @@ export async function submit(request, env, handlers) {
     action = data.action;
     payload = data.payload;
     reply = base64url.decode(data.reply);
+    nonce = data.nonce;
     if (
       !Number.isSafeInteger(data.time) ||
       Math.abs(Date.now() - data.time) > 120000 ||
       reply.length !== 32 ||
+      // Older clients cached before this shipped send no nonce; those still
+      // work, they simply get no replay protection.
+      (nonce != null && !/^[0-9a-f-]{36}$/.test(nonce)) ||
       !payload ||
       typeof payload !== "object" ||
       Array.isArray(payload)
@@ -123,6 +182,22 @@ export async function submit(request, env, handlers) {
     delete payload.receipt;
   }
   if (!handler) return respond({ error: "Unknown form." }, 400);
+
+  // "restore" only reads, so it is left out: replaying it is harmless and it
+  // must keep working when a visitor reloads the page.
+  const guarded = nonce && (action === "book" || action === "apply");
+  if (guarded) {
+    const seen = await claim(env, nonce);
+    if (!seen.fresh) {
+      return seen.response
+        ? respond(seen.response.body, seen.response.status, seen.response.cookie)
+        : respond(
+            { error: "That submission is still going through. Give it a moment." },
+            409,
+          );
+    }
+  }
+
   const text = JSON.stringify(payload);
   const headers = new Headers(request.headers);
   headers.set("Content-Length", String(encoder.encode(text).length));
@@ -132,21 +207,39 @@ export async function submit(request, env, handlers) {
     body: text,
   });
   Object.defineProperty(inner, "nextUrl", { value: new URL(request.url) });
-  const result = await handler(inner);
+  // Replays return exactly what the first attempt produced, cookie included —
+  // without it a replayed "apply" would leave the visitor unable to restore.
+  const settle = async (body, status = 200, cookie) => {
+    if (guarded) await record(env, nonce, { body, status, cookie }).catch(() => {});
+    return respond(body, status, cookie);
+  };
+  const abandon = async (body, status) => {
+    if (guarded) await release(env, nonce);
+    return respond(body, status);
+  };
+
+  let result;
+  try {
+    result = await handler(inner);
+  } catch (error) {
+    // The handler threw, so nothing was recorded; let the visitor try again.
+    await abandon({ error: "Something went wrong. Please try again." }, 500);
+    throw error;
+  }
   const data = await result.json();
-  if (!result.ok) return respond(data, result.status);
+  if (!result.ok) return abandon(data, result.status);
   if (action === "book") {
     await handlers
       .countBooking(request, env, payload)
       .catch(() => console.error("Booking count unavailable"));
-    return respond({
+    return settle({
       confirmed: true,
       meetLink: payload.application ? null : data.meetLink,
     });
   }
-  if (payload.stage !== "qualification") return respond(data);
+  if (payload.stage !== "qualification") return settle(data);
   const app = parseApplication(payload);
-  if (!app) return expired();
+  if (!app) return abandon({ error: "Your form expired. Please start again." }, 410);
   const id = binding(request) || crypto.randomUUID();
   const receipt = await new EncryptJWT({ app })
     .setProtectedHeader({ alg: "dir", enc })
@@ -155,7 +248,7 @@ export async function submit(request, env, handlers) {
     .setIssuer(issuer)
     .setAudience("calendar")
     .encrypt(receiptKey(env, id));
-  return respond(
+  return settle(
     { ...data, receipt },
     200,
     tag +

@@ -52,6 +52,7 @@ export function Intake({
   const [errors, warn] = useState<Record<string, string>>({});
   const [touched, blur] = useState(false);
   const id = useRef(""),
+    attempt = useRef(""),
     lead = useRef(false),
     heading = useRef<HTMLHeadingElement>(null),
     started = useRef(false);
@@ -126,17 +127,25 @@ export function Intake({
         applicationId: id.current,
         newsletterConsent: news,
       };
-      const { ok, data: result } = await privateForm("apply", {
-        ...payload,
-        attribution: crmAttribution(),
-        website: fields.get("website"),
-      });
+      // One attempt per stage, held across retries and cleared once the stage
+      // is accepted, so a lost response does not file the application twice.
+      attempt.current ||= crypto.randomUUID();
+      const { ok, data: result } = await privateForm(
+        "apply",
+        {
+          ...payload,
+          attribution: crmAttribution(),
+          website: fields.get("website"),
+        },
+        attempt.current,
+      );
       if (!ok || !result.accepted) {
         warn({
           form: result.error || "Please check your details and try again.",
         });
         return;
       }
+      attempt.current = "";
       if (!details) {
         if (result.saved && !lead.current) {
           track("Lead");

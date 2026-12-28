@@ -4,6 +4,7 @@ import { BookingCheck } from "./BookingCheck";
 import { privateForm } from "@/lib/booking/private-form";
 import {
   useEffect,
+  useRef,
   useState,
   useSyncExternalStore,
   type FormEvent,
@@ -126,6 +127,7 @@ export function BookingForm({
   const [proof, setProof] = useState(""),
     [cycle, reset] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  const attempt = useRef("");
   const [error, setError] = useState<string | null>(null);
   const [meetLink, setMeetLink] = useState<string | null | undefined>(
     undefined,
@@ -136,6 +138,10 @@ export function BookingForm({
     if (!proof || submitting) return;
     setSubmitting(true);
     setError(null);
+    // Held across retries of the same booking so a lost response does not
+    // create a second meeting; cleared once one is confirmed, so a genuinely
+    // new booking is never mistaken for a replay.
+    attempt.current ||= crypto.randomUUID();
     try {
       const notes = application
         ? userNotes.trim()
@@ -151,13 +157,14 @@ export function BookingForm({
         traffic: bookingTraffic(),
         context: bookingTraffic() ? bookingContext() : null,
         manualSource: !application && !bookingSource() ? source : undefined,
-      });
+      }, attempt.current);
       if (!ok) {
         record("booking_error", application?.offer ?? "direct");
         setError(data.error ?? "Could not create the booking.");
         return;
       }
       if (!data.confirmed) throw new Error("Missing confirmation");
+      attempt.current = "";
       record("booking", application?.offer ?? "direct");
       setMeetLink(data.meetLink ?? null);
       if (application) finishBooking(application);
