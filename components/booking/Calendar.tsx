@@ -59,7 +59,7 @@ export function Calendar({
   });
 
   return (
-    <div className="themed-scroll h-full min-h-0 w-full flex-1 overflow-y-auto border-x border-line-hairline px-8 py-6">
+    <div className="booking-calendar">
       <div className="mb-5 flex items-center justify-between">
         <div className="text-base font-semibold text-ink-primary">{monthLabel}</div>
         <div className="flex gap-1">
@@ -105,6 +105,9 @@ export function Calendar({
           return (
             <button
               key={cell.dateKey}
+              aria-label={new Date(cell.dateKey + "T12:00:00").toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
+              aria-pressed={isSelected}
+              data-insight="choose-date"
               type="button"
               disabled={isDisabled}
               onClick={() => onSelectDate(cell.dateKey)}

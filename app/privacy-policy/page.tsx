@@ -1,3 +1,4 @@
+import { CopyrightYear } from "@/components/copyright-year";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -37,6 +38,8 @@ export default function PrivacyPolicyPage() {
             We may also receive basic technical information such as device type, browser, referring page, and website
             usage data through our hosting and analytics providers.
           </p>
+          <p>With your permission, we measure traffic sources, campaign tags, page visits, device categories, button clicks, video engagement and booking steps. We count these interactions without including your contact details or form answers in our analytics. If you book, we include the referral source and campaign with your booking so we know how you found us.</p>
+          <p>We use Cloudflare to protect sign-in and limit automated requests. Cloudflare Turnstile checks bookings for automated activity. Necessary security cookies may be set independently of analytics. With your permission, reports include the approximate country inferred from the connection, browser language and device category. We do not store raw IP addresses in analytics reports. Your browser remembers your analytics choice for 180 days and, if you agree, your first traffic source for 30 days. With analytics enabled, we use a first-party cookie to remember the first recognized referral platform for 30 minutes after your last page visit. We fill in the booking source automatically when we recognize it. Use Analytics settings on this page to change your choice. We also count successful bookings without contact details. When analytics is off, bookings are counted without referral or campaign data. We keep aggregate counts for up to 90 days. To carry your application into booking, we use an encrypted copy in temporary tab storage and a separate security cookie. We clear the copy on confirmation and it expires after an hour. These protections work independently of analytics.</p>
         </section>
 
         <section>
@@ -49,10 +52,10 @@ export default function PrivacyPolicyPage() {
           <p>
             We do not use Google Calendar data for advertising, profiling, credit decisions, or sale to third parties.
             We do not allow humans to read Google user data except when necessary for security, legal compliance,
-            troubleshooting with the user's permission, or to provide and improve the booking feature.
+            troubleshooting with the user’s permission, or to provide and improve the booking feature.
           </p>
           <p>
-            Cinemora Studios' use and transfer of information received from Google APIs complies with the Google API
+            Cinemora Studios’ use and transfer of information received from Google APIs complies with the Google API
             Services User Data Policy, including the Limited Use requirements.
           </p>
         </section>
@@ -128,7 +131,7 @@ export default function PrivacyPolicyPage() {
 
       <footer className="post-footer-legal legal-footer" aria-label="Legal links">
         <div className="post-footer-legal-primary">
-          <span>&copy; {new Date().getFullYear()} All Rights Reserved, Cinemora Studios</span>
+          <span>&copy; <CopyrightYear /> All Rights Reserved, Cinemora Studios</span>
           <Link href="/privacy-policy">Privacy Policy</Link>
         </div>
         <nav className="post-footer-legal-right">

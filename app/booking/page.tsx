@@ -1,3 +1,4 @@
+import { CopyrightYear } from "@/components/copyright-year";
 import Link from "next/link";
 import { bookingConfig } from "@/lib/booking/config";
 import { BookingWidget } from "@/components/booking/BookingWidget";
@@ -8,7 +9,7 @@ export default function BookingPage() {
       <BookingWidget config={bookingConfig} className="booking-widget-wide" />
       <div className="post-footer-legal booking-legal" aria-label="Legal links">
         <div className="post-footer-legal-primary">
-          <span>&copy; {new Date().getFullYear()} All Rights Reserved, Cinemora Studios</span>
+          <span>&copy; <CopyrightYear /> All Rights Reserved, Cinemora Studios</span>
           <Link href="/privacy-policy">Privacy Policy</Link>
         </div>
         <nav className="post-footer-legal-right">

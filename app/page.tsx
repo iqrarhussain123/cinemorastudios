@@ -1,3 +1,4 @@
+import { Sections, Copy } from "@/components/managed";
 import { HeroSection } from "@/components/hero-section";
 import { FaqSection } from "@/components/faq-section";
 import { ProofLedger } from "@/components/proof-ledger";
@@ -119,7 +120,7 @@ export default function Home() {
         <section className="video-section" id="work">
           <div className="video-heading-band">
             <div className="video-heading-inner">
-              <h2>See how attention becomes demand.</h2>
+              <h2><Copy page="home" field="part_work_1">See how attention becomes demand.</Copy></h2>
             </div>
           </div>
           <div className="section-inner">
@@ -140,6 +141,7 @@ export default function Home() {
         </section>
       </div>
 
+      <Sections page="home" zone="intro"/>
       <OfferPaths />
 
       <div className="selected-work-stack-scope">
@@ -152,13 +154,13 @@ export default function Home() {
 
       <section className="conversion-cta" aria-labelledby="conversion-title">
         <div className="section-inner conversion-cta-inner">
-          <p className="eyebrow">Ready for the next stage?</p>
+          <p className="eyebrow"><Copy page="home" field="part_conversion_1">Ready for the next stage?</Copy></p>
           <h2 id="conversion-title">
             Views don&rsquo;t pay bills.
             <span> Community does.</span>
           </h2>
           <div className="conversion-cta-action">
-            <p>We build the positioning, content, and systems that turn passive reach into community, and community into demand.</p>
+            <p><Copy page="home" field="part_conversion_2">We build the positioning, content, and systems that turn passive reach into community, and community into demand.</Copy></p>
             <a className="conversion-button" href="/booking">
               <span>Book a growth strategy call</span>
               <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -169,26 +171,27 @@ export default function Home() {
         </div>
       </section>
 
+      <Sections page="home" zone="faq"/>
       <FaqSection />
 
       <section className="about-section" id="contact">
         <div className="section-inner about-inner">
           <div className="about-copy">
-            <p className="about-eyebrow">Founder-Led Growth Studio</p>
+            <p className="about-eyebrow"><Copy page="home" field="part_contact_1">Founder-Led Growth Studio</Copy></p>
             <h2>
-              The <em>mind</em> behind Cinemora.
+              The <em>mind</em> <Copy page="home" field="part_contact_2">behind Cinemora.</Copy>
             </h2>
             <p className="about-lead">
-              Iqrar designs growth systems for founders, expert-led businesses,
+              <Copy page="home" field="part_contact_3">Iqrar designs growth systems for founders, expert-led businesses,
               and real estate brands, connecting positioning, content, digital
               products, and AI operations so visibility becomes qualified
-              pipeline.
+              pipeline.</Copy>
             </p>
             <p>
-              Every engagement connects strategy to execution. The result is a
+              <Copy page="home" field="part_contact_4">Every engagement connects strategy to execution. The result is a
               brand that looks credible, communicates clearly, and has the
               infrastructure to turn attention into measurable commercial
-              outcomes.
+              outcomes.</Copy>
             </p>
 
             <div className="about-pillars" aria-label="Cinemora approach">
@@ -218,7 +221,7 @@ export default function Home() {
             <div className="about-image-caption">
               <div>
                 <span>Founder &amp; Creative Director</span>
-                <strong>Iqrar Hussain</strong>
+                <strong><Copy page="home" field="part_contact_5">Iqrar Hussain</Copy></strong>
               </div>
               <a
                 className="about-linkedin-link"
@@ -238,11 +241,11 @@ export default function Home() {
       <section className="team-section booking-widget-section" aria-labelledby="booking-widget-title">
         <div className="section-inner">
           <div className="team-heading">
-            <p className="eyebrow">Book a Call</p>
-            <h2 id="booking-widget-title">Find a time that works.</h2>
+            <p className="eyebrow"><Copy page="home" field="part_booking-widget_1">Book a Call</Copy></p>
+            <h2 id="booking-widget-title"><Copy page="home" field="part_booking-widget_2">Find a time that works.</Copy></h2>
             <p>
-              Pick a slot for a focused growth strategy call and we will map
-              the clearest path from visibility to qualified demand.
+              <Copy page="home" field="part_booking-widget_3">Pick a slot for a focused growth strategy call and we will map
+              the clearest path from visibility to qualified demand.</Copy>
             </p>
           </div>
 
@@ -252,6 +255,7 @@ export default function Home() {
         </div>
       </section>
 
+      <Sections page="home" zone="end"/>
       <OfferPrompt />
       <SiteFooter />
     </main>

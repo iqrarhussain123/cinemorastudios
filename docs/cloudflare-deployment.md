@@ -9,6 +9,8 @@ Mail records and the existing media subdomain remain unchanged.
 Cloudflare is the only deployment target. The site was previously on Vercel;
 that migration is finished and Vercel is no longer a fallback. See Rollback.
 
+The Worker holds SUBMISSION_KEY as a private RSA-OAEP-256 JWK. Preserve this secret. The browser receives only the public key and server time from /api/submit. Forms use compact JWE over HTTPS. The encrypted handoff is bound to an HttpOnly cookie for one hour. Never log submission bodies, replies or cookies. The form sender controls their own browser and can inspect its inputs.
+
 ## Build
 
 Run these from the site checkout.
@@ -49,16 +51,15 @@ Static builds include both landing pages and the compressed reel files.
    # GET /accounts/<id>/workers/scripts/cinemora-studios-web/settings
    ```
 
-   The expected set is eight: ASSETS, INSIGHTS, MEDIA and the five secrets.
-   Confirm all eight again after the PUT.
+   Check ASSETS, INSIGHTS, MEDIA, the five rate limits in cloudflare/metadata.example.json and the secrets below before and after the PUT. Keep workers.dev and preview URLs disabled.
 7. Never commit or log OAuth credentials, refresh tokens, upload JWTs,
    or the private report key. Save Google credentials only as Worker secrets.
 
 The required secrets are GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
-GOOGLE_REFRESH_TOKEN, INSIGHTS_REPORT_TOKEN and BOOKING_SOURCE_SECRET.
+GOOGLE_REFRESH_TOKEN, BOOKING_SOURCE_SECRET, ALERT_EMAIL, TURNSTILE_SECRET, SUBMISSION_KEY, STUDIO_AUTH_SECRET, ACCESS_ISSUER, ACCESS_AUD and ACCESS_OWNER_HASH. Preserve the legacy INSIGHTS_REPORT_TOKEN during upgrades. The owner hash is SHA-256 of the normalized lowercase address. Use the Access app audience and HTTPS issuer without a trailing slash.
 The booking source key signs the referral cookie. Keep it private and preserve
 it between deployments. Rotating it invalidates existing source cookies. Google uses the primary
-calendar. The existing host email default is iqrarworksatcinemora@gmail.com.
+calendar.
 Gmail sending was authorized. Tests did not send mail or create meetings.
 The optional CRM webhooks remain unset, so application details are passed
 to the booking page and included in the private host email on booking.
@@ -79,7 +80,7 @@ The funnel verification mocks the final booking, availability and measurement
 requests. It checks the forms, referral attribution, reel playback,
 confirmation pages and FAQ schema without creating real meetings.
 Real availability and the protected D1 report were also checked separately.
-The report uses 90-day aggregated counts. The machine API requires the private report key. Studio users authenticate with an email code.
+The report uses 90-day aggregated counts. Report reads require Cloudflare Access and a valid studio session. Public GET /api/insights is disabled.
 
 ## Credentials and their limits
 

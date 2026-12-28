@@ -102,10 +102,9 @@ async function markImportant(gmail: ReturnType<typeof google.gmail>, messageId: 
 }
 
 async function sendGmail(subject: string, text: string): Promise<void> {
-  const to = process.env.ALERT_EMAIL || "iqrarworksatcinemora@gmail.com";
+  const to = process.env.ALERT_EMAIL;
   if (!to) {
-    console.error("Email not sent — ALERT_EMAIL is not configured.");
-    return;
+    throw new Error("Email delivery is unavailable.");
   }
 
   const gmail = google.gmail({ version: "v1", auth: getGmailAuthClient() });
@@ -127,6 +126,7 @@ export interface BookingNotification {
   startISO: string;
   meetLink: string | null;
   notes?: string;
+  preparation?: string;
   /** IANA timezone the visitor booked from, if the browser could detect it. */
   attendeeTimezone?: string;
 }
@@ -188,6 +188,10 @@ function calendlyTime(dt: DateTime): string {
   return dt.toFormat("h:mm") + dt.toFormat("a").toLowerCase();
 }
 
+function escapeHtml(value: string) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("\u0027", "&#39;");
+}
+
 function buildHtmlEmail(params: {
   attendeeName: string;
   attendeeEmail: string;
@@ -195,6 +199,7 @@ function buildHtmlEmail(params: {
   attendeeWhen: string | null;
   meetLink: string | null;
   notes?: string;
+  preparation?: string;
 }): string {
   const accent = "#bed0b6";
   const accentInk = "#0b2522";
@@ -224,7 +229,8 @@ function buildHtmlEmail(params: {
     <table style="width:100%;border-collapse:collapse;">
       ${timeRow}
       ${row("Attendee", `${params.attendeeName} &lt;<a href="mailto:${params.attendeeEmail}" style="color:${inkPrimary};">${params.attendeeEmail}</a>&gt;`)}
-      ${params.notes ? row("Notes", params.notes.replace(/\n/g, "<br/>")) : ""}
+      ${params.preparation ? row("Call brief", escapeHtml(params.preparation).replace(/\n/g, "<br/>")) : ""}
+      ${params.notes ? row("Notes", escapeHtml(params.notes).replace(/\n/g, "<br/>")) : ""}
     </table>
     ${
       params.meetLink
@@ -237,7 +243,7 @@ function buildHtmlEmail(params: {
 
 /** Notifies the host by email right after a booking is created — attendee, time, Meet link, and a calendar invite. */
 export async function sendBookingNotificationEmail(booking: BookingNotification): Promise<void> {
-  const to = process.env.ALERT_EMAIL || "iqrarworksatcinemora@gmail.com";
+  const to = process.env.ALERT_EMAIL;
   if (!to) {
     console.error("Booking notification not sent — ALERT_EMAIL is not configured.");
     return;
@@ -264,11 +270,13 @@ export async function sendBookingNotificationEmail(booking: BookingNotification)
   ];
   if (attendeeWhen) textLines.push(`Attendee's local time: ${attendeeWhen}`);
   textLines.push(`Attendee: ${booking.attendeeName} <${booking.attendeeEmail}>`, `Meet link: ${booking.meetLink ?? "(not created)"}`);
+  if (booking.preparation) textLines.push("", "Call brief", booking.preparation);
   if (booking.notes) textLines.push("", "Notes:", booking.notes);
 
   const html = buildHtmlEmail({
-    attendeeName: booking.attendeeName,
-    attendeeEmail: booking.attendeeEmail,
+    attendeeName: escapeHtml(booking.attendeeName),
+    attendeeEmail: escapeHtml(booking.attendeeEmail),
+    preparation: booking.preparation,
     hostWhen,
     attendeeWhen,
     meetLink: booking.meetLink,

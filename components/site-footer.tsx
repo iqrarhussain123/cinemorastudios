@@ -1,3 +1,4 @@
+import { CopyrightYear } from "@/components/copyright-year";
 import Image from "next/image";
 import { RollingText } from "@/components/rolling-link";
 
@@ -6,6 +7,8 @@ const footerColumns = [
     title: "Company",
     links: [
       { href: "#services", label: "Services" },
+      { href: "/ghostwriting-for-linkedin", label: "LinkedIn ghostwriting" },
+      { href: "/podcast-distribution", label: "Podcast marketing" },
       { href: "#case-studies", label: "Selected Work" },
       { href: "#contact", label: "About the Founder" },
       { href: "/booking", label: "Book a Call" },
@@ -17,10 +20,6 @@ const contactLinks = [
   {
     href: "mailto:iqrar@cinemorastudios.agency",
     label: "iqrar@cinemorastudios.agency",
-  },
-  {
-    href: "mailto:iqrarworksatcinemora@gmail.com",
-    label: "iqrarworksatcinemora@gmail.com",
   },
 ];
 
@@ -100,7 +99,7 @@ function SocialLinks() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ applicationHref, applicationLabel = "Get my 5 free reels" }: { applicationHref?: string; applicationLabel?: string } = {}) {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
@@ -112,8 +111,8 @@ export function SiteFooter() {
               <div className="footer-column" key={column.title}>
                 <h3>{column.title}</h3>
                 {column.links.map((link) => (
-                  <a className="rolling-trigger" href={link.href} key={link.href} aria-label={link.label}>
-                    <RollingText label={link.label} />
+                  <a className="rolling-trigger" href={applicationHref ? (link.href === "/booking" ? applicationHref : link.href.startsWith("#") ? "/"+link.href : link.href) : link.href} key={link.href} aria-label={applicationHref && link.href === "/booking" ? applicationLabel : link.label}>
+                    <RollingText label={applicationHref && link.href === "/booking" ? applicationLabel : link.label} />
                   </a>
                 ))}
                 {column.title === "Company" ? <SocialLinks /> : null}
@@ -197,7 +196,7 @@ export function SiteFooter() {
           </div>
 
           <div className="footer-cta">
-            <a href="/booking" aria-label="Start a project">
+            <a href={applicationHref ?? "/booking"} aria-label={applicationHref ? applicationLabel : "Start a project"}>
               +
             </a>
             <p>
@@ -212,13 +211,13 @@ export function SiteFooter() {
 
         <div className="post-footer-legal" aria-label="Legal links">
           <div className="post-footer-legal-primary">
-            <span>&copy; {new Date().getFullYear()} All Rights Reserved, Cinemora Studios</span>
+            <span>&copy; <CopyrightYear /> All Rights Reserved, Cinemora Studios</span>
             <a href="/privacy-policy">Privacy Policy</a>
           </div>
           <nav className="post-footer-legal-right">
             <a href="/terms-of-service">Terms of Service</a>
             <span aria-hidden="true">/</span>
-            <a href="/booking">Book a Call</a>
+            <a href={applicationHref ?? "/booking"}>{applicationHref ? applicationLabel : "Book a Call"}</a>
           </nav>
         </div>
       </div>

@@ -17,7 +17,6 @@
  * with the correct content-type and cache headers.
  */
 
-import { readFileSync } from "fs";
 import { basename, extname } from "path";
 
 const CLOUDINARY_BASE = "https://res.cloudinary.com/l7fgvttd";

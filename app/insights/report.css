@@ -1,0 +1,20 @@
+.site-report {min-height:100vh;background:#edf2e9;color:#092e2b;font:15px/1.5 var(--font-manrope),sans-serif;padding:clamp(18px,5vw,68px)}
+.report-inner {max-width:1180px;margin:auto}
+.site-report header,.site-report form,.report-filters {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.site-report header {justify-content:space-between;margin-bottom:32px}
+.site-report h1 {font-size:clamp(36px,5vw,64px);letter-spacing:-.06em;margin:0;line-height:1.1}
+.site-report h2 {font-size:22px;letter-spacing:-.03em;margin:0 0 18px}
+.site-report :is(button,input,select) {color:inherit;font:inherit;padding:10px;border:1px solid #becbb8;background:white;border-radius:8px;max-width:100%}
+.site-report button {background:#092e2b;color:white;padding-inline:20px;cursor:pointer}
+.report-filters label {display:grid;gap:4px;font-size:14px;text-transform:capitalize;flex:1;min-width:135px;max-width:100%}
+.report-filters select {min-width:0;width:100%}
+.report-counts {display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:22px 0}
+.report-counts div {background:#092e2b;color:#dcebd6;padding:18px;border-radius:14px;font-size:14px}
+.report-counts strong {display:block;font-size:34px;color:white}
+.site-report section {background:#fffef9;border:1px solid #cfdbcb;padding:clamp(14px,2vw,30px);border-radius:16px;margin-bottom:20px}
+.report-scroll {overflow:auto;max-height:440px}
+.site-report table {width:100%;font-size:14px;border-collapse:collapse}
+.site-report th,.site-report td {padding:12px 8px;text-align:right;border-bottom:1px solid #e2e9df;font-variant-numeric:tabular-nums}
+.site-report th:first-child {text-align:left;min-width:200px;overflow-wrap:anywhere}
+.site-report thead th {position:sticky;top:0;background:#fffef9;white-space:nowrap}
+.site-report tbody th {font-weight:500}

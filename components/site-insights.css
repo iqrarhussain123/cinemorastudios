@@ -1,0 +1,19 @@
+.measurement-prompt,.measurement-settings {position:fixed;z-index:9999;bottom:18px;left:18px;width:min(380px,calc(100vw - 36px));border:1px solid #50675c;background:#0b2522;color:#f7f3e7;padding:18px;border-radius:16px;box-shadow:0 12px 36px #0003;font:14px/1.5 var(--font-manrope),sans-serif}
+.measurement-prompt p {font:inherit;color:inherit;margin:0 0 14px}
+.measurement-prompt a {text-decoration:underline;color:#dcebd6}
+.measurement-prompt div {display:flex;gap:10px}
+.measurement-prompt button,.measurement-settings {flex:1;min-height:44px;border-radius:24px;background:#dcebd6;color:#092e2b;border:0;font:600 13px var(--font-manrope),sans-serif;cursor:pointer}
+.measurement-prompt button:hover,.measurement-settings:hover {background:#fff}
+.measurement-settings {width:auto;padding:10px 20px}
+@media(max-width:700px){
+ /* Sits below the header rather than at the foot of the screen: on a phone the
+    hero video fills the lower half, and the prompt was covering its play button. */
+ .measurement-prompt{top:calc(118px + env(safe-area-inset-top));bottom:auto;left:12px;width:min(320px,calc(100vw - 24px));padding:12px;border-radius:14px;font-size:12px;line-height:1.45}
+ .measurement-prompt p{margin:0 0 10px}
+ .measurement-prompt div{gap:8px}
+ .measurement-prompt button{min-height:36px;border-radius:18px;font-size:12px}
+}
+
+.measurement-prompt.measurement-booking {position:relative;inset:auto;z-index:auto;width:min(640px,calc(100% - 32px));margin:0 auto 24px;padding:16px 20px;box-shadow:none;font-size:12px}
+.measurement-booking div{justify-content:flex-end}
+.measurement-booking button{flex:0 1 150px;min-height:38px}

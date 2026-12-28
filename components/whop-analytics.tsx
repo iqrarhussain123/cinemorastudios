@@ -62,7 +62,7 @@ export function WhopAnalytics() {
   const allowed = useSyncExternalStore(onChoice, consent, () => undefined);
 
   useEffect(() => {
-    if (allowed !== true) return;
+    if (allowed !== true || path==="/booking" || path.endsWith("/apply") || path==="/") return;
     // The studio preview renders the site inside the editor; keep it out.
     if (document.getElementById("studio-preview")) return;
 

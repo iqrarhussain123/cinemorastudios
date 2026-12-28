@@ -27,9 +27,23 @@ Thumbs.db
 
 # large media assets (hosted externally, not in repo)
 /public/videos/
+/Landing Page Videos/
 /public/images/hero/slides/Iqrar Studios.png
+# video under public/assets follows the same rule: deployed as Worker
+# assets, not carried in git history
+/public/assets/**/*.mp4
+/public/assets/**/*.mov
+/public/assets/**/*.webm
 
 # local tool settings and logs
 .claude/settings.local.json
 .codex/*.log
 .vercel
+
+/.insights/
+
+/.cloudflare/
+/.dev.vars*
+
+# local wrangler simulation state (D1/R2), not for the repo
+/.wrangler/

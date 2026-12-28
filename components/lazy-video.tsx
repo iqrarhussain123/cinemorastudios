@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 
+import {useContent} from "./managed";
 type LazyVideoProps = Omit<
   VideoHTMLAttributes<HTMLVideoElement>,
   "onCanPlay" | "onLoadedData" | "preload" | "src"
@@ -15,7 +16,6 @@ type LazyVideoProps = Omit<
   muteOnExit?: boolean;
   preload?: VideoHTMLAttributes<HTMLVideoElement>["preload"];
   restartOnHover?: boolean;
-  deliveryWidth?: number;
   poster?: string;
   src: string;
   toggleMuteOnClick?: boolean;
@@ -27,7 +27,6 @@ export function LazyVideo({
   muteOnExit = false,
   preload = "metadata",
   restartOnHover = false,
-  deliveryWidth: _deliveryWidth = 720,
   poster: explicitPoster,
   src,
   toggleMuteOnClick = false,
@@ -42,7 +41,8 @@ export function LazyVideo({
   const isMutedRef = useRef(isMuted);
   const hasShownIntroHintRef = useRef(false);
   const effectiveMuted = toggleMuteOnClick ? isMuted : Boolean(muted);
-  const deliverySrc = src;
+  const replacement=useContent("home").video;
+  const deliverySrc = videoProps.className==="vsl-video"&&replacement?replacement:src;
   const posterSrc = explicitPoster;
 
   useEffect(() => {
@@ -166,6 +166,7 @@ export function LazyVideo({
       ) : null}
       <video
         {...videoProps}
+        data-video={src.split("?")[0].split("/").pop()}
         data-loaded={isLoaded ? "true" : "false"}
         onCanPlay={() => setIsLoaded(true)}
         onLoadedData={() => setIsLoaded(true)}
