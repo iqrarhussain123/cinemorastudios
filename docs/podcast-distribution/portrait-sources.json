@@ -66,16 +66,6 @@
     "format": "WebP"
   },
   {
-    "name": "Bryan Leach",
-    "source": "https://ibotta.com/work-with-us/team",
-    "originalUrl": "https://images.ctfassets.net/zgieqvh3kubv/6sESRKpEWTtl4aLxA4LcKk/ec7d5a55dcd88157e5c0e08f8abd825e/SLT-Bryan.png",
-    "localAvatar": "public/assets/podcast-distribution/avatars/bryan-leach.webp",
-    "originalBytes": 344287,
-    "avatarBytes": 16458,
-    "dimensions": "384 × 384",
-    "format": "WebP"
-  },
-  {
     "name": "John Stankey",
     "source": "https://investors.att.com/corporate-governance/leadership/john-stankey-bio",
     "originalUrl": "https://investors.att.com/~/media/Images/A/ATT-IR-V2/content-images/board/john-stankey-2026-bio.jpg",
@@ -102,16 +92,6 @@
     "localAvatar": "public/assets/podcast-distribution/avatars/anjney-midha.webp",
     "originalBytes": 257990,
     "avatarBytes": 17384,
-    "dimensions": "384 × 384",
-    "format": "WebP"
-  },
-  {
-    "name": "Seth Sternberg",
-    "source": "https://www.bizjournals.com/sanfrancisco/news/2018/08/30/honor-home-care-elder-care.html",
-    "originalUrl": "https://media.bizj.us/view/img/10910811/sethsternbergceo.jpg",
-    "localAvatar": "public/assets/podcast-distribution/avatars/seth-sternberg.webp",
-    "originalBytes": 43383,
-    "avatarBytes": 21900,
     "dimensions": "384 × 384",
     "format": "WebP"
   },

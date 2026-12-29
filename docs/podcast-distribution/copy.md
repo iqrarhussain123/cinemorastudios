@@ -63,7 +63,7 @@ A grid of vertical reel thumbnails. Each card shows the founder’s photo, name,
 | --- | --- | --- |
 | Sean Klitzner | Co-creator of Beast Games | [reel](https://www.instagram.com/p/DgKzX_iN7jl/) |
 | Adam Neumann | Founder of WeWork and Flow | [reel](https://www.instagram.com/p/Dg8KBMLorrw/) |
-| Bryan Leach | CEO and founder of Ibotta | [reel](https://www.instagram.com/p/DhGeCohR3fn/) |
+| David Clark | CIO of VenCap | [reel](https://www.instagram.com/p/DhGeCohR3fn/) |
 | John Stankey | CEO of AT&T | [reel](https://www.instagram.com/p/DhN4f9HhGRT/) |
 | Felix Rieseberg | Builder of Claude Cowork at Anthropic | [reel](https://www.instagram.com/p/DesIV9qJIy3/) |
 | Anjney Midha | General partner at Andreessen Horowitz (a16z) | [reel](https://www.instagram.com/p/DgKzX_iN7jl/) |

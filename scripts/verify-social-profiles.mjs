@@ -7,11 +7,9 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
 const expected = {
   "adam-neumann": ["Adam Neumann", "adam-neumann-20420521", null],
   "sean-klitzner": ["Sean Klitzner", "seanklitzner", "seanklitzner"],
-  "bryan-leach": ["Bryan Leach", "bwleach", null],
   "john-stankey": ["John Stankey", "johnstankey", null],
   "felix-rieseberg": ["Felix Rieseberg", "felixrieseberg", "felixrieseberg"],
   "anjney-midha": ["Anjney Midha", "anjney", "anjney"],
-  "seth-sternberg": ["Seth Sternberg", "sethjs", null],
   "david-clark": ["David Clark", "david-clark-6678b6b", null],
   "tim-advice": ["Tim Frey", "timfrey", "timxfrey"],
   "tim-coach-reaction": ["Steph Gorton", null, "stephgorton__"],
@@ -23,9 +21,11 @@ try {
   await page.goto(`${process.env.PD_BASE_URL ?? "http://127.0.0.1:3100"}/podcast-distribution`);
   assert.equal(await page.locator('.pd-social-pending').count(), 0);
   assert.ok(!(await page.locator('.pd-case-grid').textContent()).includes('[Tech founder'));
-  const replacement = page.locator('.pd-case-grid > .pd-case-card:has([data-reel="seth-sternberg"])');
-  assert.equal(await replacement.locator('.pd-reel-card').getAttribute('data-reel'), 'seth-sternberg');
-  assert.ok((await replacement.textContent()).includes('Honor'));
+  const replacement = page.locator('.pd-case-grid > .pd-case-card:has([data-reel="adam-neumann"])');
+  assert.equal(await replacement.locator('.pd-reel-card').getAttribute('data-reel'), 'adam-neumann');
+  assert.ok((await replacement.textContent()).includes('WeWork'));
+  // No third-party show branding may return to the page.
+  assert.ok(!(await page.content()).toLowerCase().includes('notanotherceo'));
   for (const [slug, [name, linkedin, instagram]] of Object.entries(expected)) {
     const cards = page.locator(`.pd-reel-card[data-reel="${slug}"]`);
     for (const card of await cards.all()) {

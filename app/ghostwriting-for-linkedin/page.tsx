@@ -87,7 +87,7 @@ export default function GhostwritingPage() {
           <AnalyticsGallery />
           <div className="gw-reel-heading"><h3><Copy page="ghost" field="part_proof_4">Founders featured in our reels</Copy></h3></div>
           <div className="gw-founder-reels">
-            {founderReels.filter(({ slug }) => ["adam-neumann", "bryan-leach", "seth-sternberg"].includes(slug)).map(founder => <ReelCard key={founder.slug} {...founder} />)}
+            {founderReels.filter(({ slug }) => ["adam-neumann", "sean-klitzner", "felix-rieseberg"].includes(slug)).map(founder => <ReelCard key={founder.slug} {...founder} />)}
           </div>
           <SectionEnd />
         </div>

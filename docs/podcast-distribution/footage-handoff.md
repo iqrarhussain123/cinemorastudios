@@ -8,8 +8,6 @@ All 12 provided originals remain untouched and are ignored by Git. Web files are
 | sean-klitzner | 5.27 MB | 338 KB | 15 KB |
 | felix-rieseberg | 4.38 MB | 181 KB | 33 KB |
 | john-stankey | 5.37 MB | 245 KB | 22 KB |
-| bryan-leach | 3.11 MB | 297 KB | 23 KB |
-| seth-sternberg | 3.01 MB | 303 KB | 19 KB |
 | david-clark | 3.86 MB | 144 KB | 23 KB |
 | anjney-midha | 4.62 MB | 306 KB | 30 KB |
 | imran-younis | 2.60 MB | 302 KB | 20 KB |
@@ -29,6 +27,6 @@ Remaining: hero VSL, all three actual video testimonials (these reels are not te
 
 The five-reel offer row is now driven by normal downward page scrolling. It pins while the track advances to the last card, then releases to normal page flow. There is no horizontal scrollbar or wheel-event interception. Reduced-motion and short-screen visitors get a static grid. Keyboard focus brings off-screen cards into view. Founder, client and offer cards have been widened, as has the opened player. Full-frame checks cover all 18 card instances and all 12 unique full videos.
 
-The former unspecified tech-founder card is now a complete Seth Sternberg/Honor reel card using supplied footage. All 19 reel instances and their opened players have platform-labeled social links: LinkedIn for 11 named people, Instagram for seven matched accounts. The reaction reel's person was identified by Iqrar as Steph Gorton: visible naming, description and Instagram now refer to Steph, with no Tim links. Its existing `tim-coach-reaction` asset slug is retained to avoid re-encoding or duplicating files. No unconfirmed LinkedIn is supplied for Steph. See social-profile-audit.md for the exact profile registry and source evidence.
+The former unspecified tech-founder card is now an Adam Neumann reel card using supplied footage. All 19 reel instances and their opened players have platform-labeled social links: LinkedIn for 11 named people, Instagram for seven matched accounts. The reaction reel's person was identified by Iqrar as Steph Gorton: visible naming, description and Instagram now refer to Steph, with no Tim links. Its existing `tim-coach-reaction` asset slug is retained to avoid re-encoding or duplicating files. No unconfirmed LinkedIn is supplied for Steph. See social-profile-audit.md for the exact profile registry and source evidence.
 
 The stationary proof portraits include all 12 named people, in the original order. Latest revision replaces the blurry reel crops with sharper professional/public portraits and compresses all avatars as 384px quality-92 WebP. Display size is deliberately small: 56px desktop/44px mobile; two equal rows of six below 641px. Each portrait is a keyboard-accessible new-tab link to that person's confirmed Instagram, or LinkedIn for the five with no confirmed Instagram. The original overlap is preserved. Total image size: 274,884 bytes. The caption distinguishes clients and creators featured in the work. Sources, crops and byte sizes are recorded in portrait-sources.json.

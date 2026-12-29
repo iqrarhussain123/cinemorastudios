@@ -35,7 +35,7 @@ Shared changes are limited to optional header CTA label/landing-link props, an o
 
 ## Results and remaining assets
 
-- The results section shows four expandable LinkedIn captures and three shared founder reels featuring Adam Neumann, Bryan Leach and Seth Sternberg. The clips are editing examples.
+- The results section shows four expandable LinkedIn captures and three shared founder reels featuring Adam Neumann, Sean Klitzner and Felix Rieseberg. The clips are editing examples.
 - Hero and booking confirmation links open the results section until the two videos are available.
 - First ghostwriting-specific client before/after impressions and written quotes remain to be supplied. They are not fabricated or presented as existing proof. Replace the interim client-content proof when three ghostwriting results are available, as instructed in the copy.
 - Confirmation email's `[First name]` and `[day, time, their time zone]` merge fields need mapping in GHL.

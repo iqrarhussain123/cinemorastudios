@@ -7,7 +7,6 @@ const output = "public/assets/shared/reels";
 const specs = [
   ["adam-neumann", "Adam Neumann", 10, 12], ["sean-klitzner", "Did This Creative", 33, 4],
   ["felix-rieseberg", "Felix Rieseberg", 0, 8], ["john-stankey", "AT&T", 14, 16],
-  ["bryan-leach", "notanotherceo with Bryan", 5, 12], ["seth-sternberg", "notanotherceo with Seth", 1, 2],
   ["david-clark", "VenCap", 0, 10], ["anjney-midha", "Anjney Midha", 0, 10],
   ["imran-younis", "Let me start", 15, 17], ["tim-advice", "biggest advice", 8, 9],
   ["tim-coach-reaction", "tim's wife", 8, 35], ["alycia-chapman", "for Alycia", 0, 15],

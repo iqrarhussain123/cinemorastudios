@@ -52,32 +52,6 @@
     "posterBytes": 22432
   },
   {
-    "slug": "bryan-leach",
-    "original": "notanotherceo with Bryan Leach .mp4",
-    "duration": 28.352,
-    "originalBytes": 4092992,
-    "targetBytes": 3192533.7600000002,
-    "previewStart": 5,
-    "posterTime": 12,
-    "videoKbps": 800,
-    "fullBytes": 3113257,
-    "previewBytes": 297337,
-    "posterBytes": 22984
-  },
-  {
-    "slug": "seth-sternberg",
-    "original": "notanotherceo with Seth Sternberg.mp4",
-    "duration": 37.546,
-    "originalBytes": 4018129,
-    "targetBytes": 3134140.62,
-    "previewStart": 1,
-    "posterTime": 2,
-    "videoKbps": 567,
-    "fullBytes": 3006467,
-    "previewBytes": 302952,
-    "posterBytes": 18882
-  },
-  {
     "slug": "david-clark",
     "original": "VenCap CIO David Clark at 20vchq.mp4",
     "duration": 53.226,

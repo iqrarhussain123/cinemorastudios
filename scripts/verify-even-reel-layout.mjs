@@ -19,12 +19,12 @@ try {
     assert.equal(faces.length,12);
     const rows = [...new Set(faces.map(face => face.y))];
     assert.equal(rows.length, width <= 640 ? 2 : 1, `portrait rows at ${width}px`);
-    for (const row of rows) assert.equal(faces.filter(face => face.y === row).length, width <= 640 ? 6 : 12);
+    for (const row of rows) assert.equal(faces.filter(face => face.y === row).length, width <= 640 ? 5 : 10);
     assert.ok(faces.every(face => face.x >= 0 && face.x + face.width <= width && face.width === face.height));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth<=innerWidth));
     if (process.env.PD_REVIEW_DIR && [375,1440].includes(width)) await page.locator('.pd-trusted').screenshot({path:path.join(process.env.PD_REVIEW_DIR,`expanded-portraits-${width}.png`)});
   }
-  const expected = ['tim-advice','tim-coach-reaction','seth-sternberg','alycia-chapman','imran-younis','sean-klitzner'];
+  const expected = ['tim-advice','tim-coach-reaction','adam-neumann','alycia-chapman','imran-younis','sean-klitzner'];
   assert.deepEqual(await page.locator('.pd-case-grid .pd-reel-card').evaluateAll(cards => cards.map(card => card.dataset.reel)), expected);
   for (const width of [768, 1024, 1440, 1920]) {
     await page.setViewportSize({width,height:1000});

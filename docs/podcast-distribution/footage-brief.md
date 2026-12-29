@@ -25,8 +25,6 @@ Check every suggested moment yourself by pulling frames with ffmpeg. The times a
 | `sean-klitzner` | Did This Creative For Sean Klitzner ….mp4 | Sean Klitzner, co-creator of Beast Games | 33–38s | 4s |
 | `felix-rieseberg` | Felix Rieseberg at SiliconValleygirlpodacst.mp4 | Felix Rieseberg, builds Claude Cowork at Anthropic | 0–5s | 8s |
 | `john-stankey` | AT&T CEO John Stankey at semafor.mp4 | John Stankey, CEO of AT&T | 14–19s | 16s |
-| `bryan-leach` | notanotherceo with Bryan Leach .mp4 | Bryan Leach, founder and CEO of Ibotta | 5–10s | 12s |
-| `seth-sternberg` | notanotherceo with Seth Sternberg.mp4 | Seth Sternberg, co-founder and CEO of Honor | 1–6s | 2s |
 | `david-clark` | VenCap CIO David Clark at 20vchq.mp4 | David Clark, CIO of VenCap | 0–5s | 10s |
 | `anjney-midha` | Anjney Midha at 20vchq.mp4 | Anjney Midha, general partner at Andreessen Horowitz (a16z) | 0–5s | 10s |
 | `imran-younis` | Let me start with the truth ….mp4 | Imran Younis, co-founder of Zendor, Dubai | 15–20s | 17s |
@@ -43,7 +41,7 @@ Build one `ReelCard` component (or extend the existing card) and use it everywhe
 - **Below the card:** name in cream, one-line title in sage, Manrope. For clients, add LinkedIn and Instagram icons (LinkedIn first) linking to their profiles, as in the copy files.
 - **Labels:** founder-wall cards say "Reel we produced featuring". Only Sean Klitzner, Tim Frey, Alycia Chapman and Imran Younis can be labelled as clients.
 - **Performance:** lazy-load everything below the fold (`preload="none"` and a poster), and never load more than 3 videos at once. Lighthouse mobile must stay at 90+ for performance and 95+ for accessibility.
-- **Third-party branding:** some reels have show logos burned into a corner (Semafor/PwC, Silicon Valley Girl, Not Another CEO, amp). In the cards, use `object-fit: cover` with a slight scale (about 1.1) and an offset `object-position` so the logo is cropped out. Never write a show, podcast or studio name in page text.
+- **Third-party branding:** some reels have show logos burned into a corner (Semafor/PwC, Silicon Valley Girl, amp). In the cards, use `object-fit: cover` with a slight scale (about 1.1) and an offset `object-position` so the logo is cropped out. Never write a show, podcast or studio name in page text.
 
 ## Step 3: where the footage goes
 
@@ -52,7 +50,7 @@ Build one `ReelCard` component (or extend the existing card) and use it everywhe
 | Section | Footage |
 | --- | --- |
 | Hero VSL | **Keep the placeholder.** Don't touch it. |
-| Founder wall (right under the proof strip) | 8 cards in this order: Adam Neumann, Sean Klitzner, Bryan Leach, John Stankey, Felix Rieseberg, Anjney Midha, Seth Sternberg, David Clark. That's 4 columns on desktop, 2 on tablet, and a horizontal swipe row on mobile with the next card peeking in. |
+| Founder wall (right under the proof strip) | 6 cards in this order: Adam Neumann, Sean Klitzner, John Stankey, Felix Rieseberg, Anjney Midha, David Clark. That's one full row of 6 on desktop, 3 on tablet, and 2 per row on mobile. |
 | Client results / case study cards | Tim Frey card: `tim-advice`, then `tim-coach-reaction` as a second reel in the card. Alycia Chapman card: `alycia-chapman`. Imran Younis card: `imran-younis`. Sean Klitzner card: `sean-klitzner`. |
 | Video testimonial grid | No client testimonial videos yet. Keep the placeholders and list them as missing. Don't fill this grid with the reels above, because those reels aren't testimonials. |
 | "5 free reels" offer section | A row of 5 small muted preview loops (Imran, Seth, Felix, Bryan, Adam) as a visual for "5 finished reels from one episode". |

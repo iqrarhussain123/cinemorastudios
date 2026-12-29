@@ -27,6 +27,6 @@ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=inner
 console.log("Verified",route);
 
 }
-const r=await fetch(base+"/assets/shared/reels/seth-sternberg.mp4",{headers:{Range:"bytes=0-1023"}});
+const r=await fetch(base+"/assets/shared/reels/adam-neumann.mp4",{headers:{Range:"bytes=0-1023"}});
 assert.equal(r.status,206);assert.equal((await r.arrayBuffer()).byteLength,1024);console.log("Video byte ranges OK");
 }finally{await b.close()}

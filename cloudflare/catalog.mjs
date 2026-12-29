@@ -100,7 +100,7 @@ export const pages = {
     button: "Talk through how we would do it for you",
   },
   reels: Object.fromEntries(
-    "adam-neumann alycia-chapman anjney-midha bryan-leach david-clark felix-rieseberg imran-younis john-stankey sean-klitzner seth-sternberg tim-advice tim-coach-reaction"
+    "adam-neumann alycia-chapman anjney-midha david-clark felix-rieseberg imran-younis john-stankey sean-klitzner tim-advice tim-coach-reaction"
       .split(" ")
       .map((k) => [k, ""]),
   ),
