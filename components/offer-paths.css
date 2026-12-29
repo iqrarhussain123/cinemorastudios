@@ -1,0 +1,311 @@
+/* Main-page route into the two productised offers.
+   Follows the landing pages' editorial system: oversized headings at tight
+   tracking, a sage numeral rail, proof numbers separated by hairlines, and
+   rules instead of boxes. */
+
+.offer-paths {
+  --op-sage: #bed0b6;
+  --op-cream: #f7f3e7;
+  --op-line: rgb(190 208 182 / 22%);
+  padding-block: clamp(72px, 9vw, 130px);
+  background: var(--ink);
+  color: var(--op-cream);
+}
+
+/* ── Section head: asymmetric split, heading left, lead right ── */
+.offer-paths-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 100px);
+  align-items: end;
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+
+.offer-paths-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 18px;
+  color: var(--op-sage);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.offer-paths-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.offer-paths h2 {
+  max-width: 560px;
+  margin: 0;
+  font-size: clamp(2.3rem, 4.4vw, 4.15rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+
+.offer-paths h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--op-sage);
+}
+
+.offer-paths-lead {
+  max-width: 560px;
+  margin: 0;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.7;
+  color: #cfdcc8;
+}
+
+/* ── Rows: ruled, not boxed ── */
+.offer-paths-rows { border-top: 1px solid var(--op-line); }
+
+.offer-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 2.15fr);
+  gap: clamp(24px, 5vw, 90px);
+  padding-block: clamp(44px, 5.5vw, 78px);
+  border-bottom: 1px solid var(--op-line);
+}
+
+.offer-row-rail { padding-top: 6px; }
+
+/* Quiet: a wayfinding marker, not a focal point. Oversized here it became the
+   first thing the eye landed on, ahead of the promise. */
+.offer-row-index {
+  display: block;
+  margin-bottom: 12px;
+  color: rgb(190 208 182 / 45%);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.offer-row-label {
+  margin: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: #9fb398;
+}
+
+.offer-row-body h3 {
+  max-width: 19ch;
+  margin: 0;
+  text-wrap: balance;
+  font-size: clamp(1.8rem, 3.3vw, 3.05rem);
+  font-weight: 400;
+  line-height: 1.07;
+  letter-spacing: -0.055em;
+  color: #fff;
+}
+
+.offer-row-summary {
+  max-width: 62ch;
+  margin: 20px 0 0;
+  font-size: clamp(0.97rem, 1.1vw, 1.08rem);
+  line-height: 1.7;
+  color: #c8d6c1;
+}
+
+/* ── Proof strip: figures with hairline dividers, as on the landing pages ── */
+.offer-row-proof {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+.offer-row-proof > div {
+  padding: 2px 30px;
+  border-left: 1px solid var(--op-line);
+}
+
+.offer-row-proof > div:first-child { padding-left: 0; border-left: 0; }
+
+.offer-row-proof strong {
+  display: block;
+  /* Support, not the hook — kept clearly below the headline. */
+  font-size: clamp(1.15rem, 1.55vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.offer-row-proof span {
+  display: block;
+  max-width: 22ch;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #a9bda2;
+}
+
+/* ── Foot: the ask on the left, the price held opposite it ── */
+.offer-row-foot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 18px 36px;
+  margin-top: clamp(28px, 3vw, 42px);
+}
+
+.offer-row-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin: 0;
+}
+
+.offer-row-price strong {
+  font-size: clamp(1rem, 1.2vw, 1.18rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  color: var(--op-sage);
+}
+
+.offer-row-price s { color: #7f9478; font-size: 0.86rem; }
+
+/* The condition that earns the reduced rate, so the discount is never a
+   bare number without the reason attached. */
+.offer-row-price em { font-style: normal; color: var(--op-sage); font-size: 0.8rem; }
+
+.offer-row-price span {
+  flex-basis: 100%;
+  margin-top: 5px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #a9bda2;
+  text-align: right;
+}
+
+/* ── CTA: a ruled link, not a pill — keeps the row editorial ── */
+.offer-row-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--op-sage);
+  color: var(--op-cream);
+  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: gap 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.offer-row-cta > span { white-space: nowrap; }
+
+.offer-row-cta svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.offer-row-cta:hover,
+.offer-row-cta:focus-visible { gap: 22px; color: var(--op-sage); }
+
+.offer-row-cta:focus-visible { outline: 3px solid var(--op-sage); outline-offset: 6px; }
+
+.offer-row-buy {
+  flex-basis: 100%;
+  margin-top: 7px;
+  color: var(--op-sage);
+  font-size: 0.78rem;
+  text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 180ms ease;
+}
+
+.offer-row-buy:hover { color: var(--op-cream); }
+.offer-row-buy:focus-visible { outline: 2px solid var(--op-sage); outline-offset: 3px; }
+
+@media (max-width: 900px) { .offer-row-buy { text-align: left; } }
+
+/* ── The step up to the retainers ── */
+.offer-paths-step {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: clamp(30px, 3.5vw, 48px) 0 0;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.6;
+  color: #c8d6c1;
+}
+
+.offer-paths-step a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--op-sage);
+  color: var(--op-cream);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: gap 200ms ease, color 200ms ease;
+}
+
+.offer-paths-step svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.offer-paths-step a:hover { gap: 18px; color: var(--op-sage); }
+.offer-paths-step a:focus-visible { outline: 3px solid var(--op-sage); outline-offset: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-paths-step a, .offer-paths-step a:hover { transition: none; gap: 12px; }
+}
+
+/* ── Narrow ── */
+@media (max-width: 1024px) {
+  .offer-paths-head { grid-template-columns: 1fr; align-items: start; }
+  .offer-row { grid-template-columns: 1fr; gap: 22px; }
+  .offer-row-rail { display: flex; align-items: baseline; gap: 16px; padding-top: 0; }
+  .offer-row-index { margin-bottom: 0; font-size: 2.1rem; }
+}
+
+/* Stack the foot before the ask has to wrap against the price. */
+@media (max-width: 900px) {
+  .offer-row-foot { grid-template-columns: 1fr; align-items: start; gap: 20px; }
+  .offer-row-price { justify-content: flex-start; }
+  .offer-row-price span { text-align: left; }
+}
+
+@media (max-width: 640px) {
+  .offer-row-proof > div { padding: 2px 18px; }
+  .offer-row-cta { width: 100%; justify-content: space-between; }
+  .offer-row-cta > span { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-row-cta { transition: none; }
+  .offer-row-cta:hover, .offer-row-cta:focus-visible { gap: 14px; }
+}

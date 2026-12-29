@@ -178,6 +178,7 @@ function TimezoneSelect({
   );
 }
 
+import { useContent } from "../managed";
 export function BrandPanel({
   config,
   timezone,
@@ -187,10 +188,11 @@ export function BrandPanel({
   timezone: string;
   onTimezoneChange: (tz: string) => void;
 }) {
+  const copy=useContent("booking");
   const initial = config.hostName.trim().charAt(0).toUpperCase() || "?";
 
   return (
-    <div className="booking-brand-panel themed-scroll flex h-full min-h-0 w-full flex-col gap-5 overflow-y-auto p-6 sm:w-64">
+    <div className="booking-brand-panel">
       <div className="flex items-center gap-3">
         {config.logoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -214,24 +216,24 @@ export function BrandPanel({
       </div>
 
       <div>
-        <h1 className="text-lg font-semibold leading-snug text-ink-primary">{config.meetingTitle}</h1>
+        <h1 data-field="heading1" className="text-lg font-semibold leading-snug text-ink-primary">{copy.heading1 || config.meetingTitle}</h1>
         {config.meetingDescription && (
-          <p className="mt-1 text-sm text-ink-secondary">{config.meetingDescription}</p>
+          <p data-field="intro" className="mt-1 text-sm text-ink-secondary">{copy.intro || config.meetingDescription}</p>
         )}
       </div>
 
       {config.testimonials.length > 0 && (
-        <div className="space-y-3 border-t border-line-hairline pt-4">
-          <div className="text-xs font-medium text-ink-muted">From our partners:</div>
-          {config.testimonials.map((t, i) => (
-            <p key={i} className="booking-testimonial text-sm italic text-ink-secondary">
-              &ldquo;{t.quote}&rdquo; <span className="not-italic text-ink-muted">{t.author}</span>
+        <div className="booking-partner-proof">
+          <div className="text-xs font-medium text-ink-muted">From our partners</div>
+          {config.testimonials.slice(0, 1).map((t, i) => (
+            <p key={i} data-field="quote" className="booking-testimonial text-sm italic text-ink-secondary">
+              &ldquo;{copy.quote || t.quote}&rdquo; <span data-field="author" className="not-italic text-ink-muted">{copy.author || t.author}</span>
             </p>
           ))}
         </div>
       )}
 
-      <div className="space-y-2.5 border-t border-line-hairline pt-4 text-sm text-ink-secondary">
+      <div className="booking-call-details">
         <div className="flex items-center gap-2">
           <span aria-hidden>⏱</span>
           <span>{config.durationMinutes}m</span>

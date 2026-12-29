@@ -5,13 +5,15 @@ const siteUrl = "https://www.cinemorastudios.agency";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/" },
+      { userAgent: "*", allow: "/", disallow: ["/api/", "/insights", "/admin", "/cms", "/studio.js"] },
       {
         userAgent: [
           "GPTBot",
           "OAI-SearchBot",
           "ChatGPT-User",
           "ClaudeBot",
+          "Claude-SearchBot",
+          "Claude-User",
           "Claude-Web",
           "anthropic-ai",
           "PerplexityBot",
@@ -28,7 +30,7 @@ export default function robots(): MetadataRoute.Robots {
           "DuckAssistBot",
           "Diffbot",
         ],
-        allow: "/",
+        allow: "/", disallow: ["/api/", "/insights", "/admin", "/cms", "/studio.js"],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,

@@ -4,6 +4,13 @@ import { useEffect } from "react";
 
 const revealSelector = [
   ".video-heading-inner h2",
+  // Offer rows reveal in reading order, so the eye is led down each one.
+  ".offer-paths-head > *",
+  ".offer-row-rail",
+  ".offer-row-body > *",
+  ".proof-ledger-head > *",
+  ".proof-row",
+  ".proof-ledger-foot",
   ".workflow-toolbar > *",
   ".workflow-node",
   ".impact-stat-card",

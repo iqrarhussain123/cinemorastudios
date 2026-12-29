@@ -5,55 +5,22 @@ import { useEffect, useState } from "react";
 import { LazyVideo } from "@/components/lazy-video";
 import { videoUrl } from "@/lib/media";
 
-const projects = [
-  {
-    title: "GradeWise AI",
-    meta: "SaaS Product · EdTech · AI Systems",
-    description:
-      "An AI grading and feedback platform built for university students. Predicts grades, delivers rubric-based analysis, and flags plagiarism before submission.",
-    features: [
-      "Instant AI grade prediction from assignment uploads",
-      "Rubric-aware feedback engine aligned to academic standards",
-      "Built-in plagiarism detection before final submission",
-      "Conversational AI chatbot for real-time assignment guidance",
-    ],
-    color: "#d7b9c8",
-    accent: "#6f2d52",
-    videoSrc: videoUrl("video-project-4.mp4"),
-  },
-  {
-    title: "Spoken Wines",
-    meta: "Web Dev · Brand · Media Commerce",
-    description:
-      "A Framer-built media and commerce platform that tells winery stories through cinematic video content and connects global audiences to regional wine purchasing partners.",
-    features: [
-      "Immersive video-first storytelling architecture per winery",
-      "Global affiliate commerce layer routing to regional wine shops",
-      "Editorial content system for ongoing winery partner publishing",
-      "Smooth, cinematic UI built entirely in Framer for performance",
-    ],
-    color: "#b8c9df",
-    accent: "#12385f",
-    videoSrc: videoUrl("spoken-wines.mp4"),
-  },
-  {
-    title: "Collegare Studio",
-    meta: "Web Dev · Creator Economy · Education",
-    description:
-      "A Kajabi-powered creator business academy that gives content creators the systems, templates, and live coaching to build scalable income from their content.",
-    features: [
-      "Full course and workshop storefront built on Kajabi",
-      "Integrated community and live cohort infrastructure",
-      "Plug-and-play business templates for creator monetization",
-      "Clean, conversion-focused design targeting early-stage creators",
-    ],
-    color: "#f0d7a6",
-    accent: "#714616",
-    videoSrc: videoUrl("collegare.mp4"),
-  },
-];
+// Empty for now. ProjectShowcase renders nothing while this is empty, so the
+// "Projects We Shipped" section simply does not appear — add entries back in
+// this shape and it returns on its own.
+const projects: {
+  title: string;
+  meta: string;
+  description: string;
+  features: string[];
+  color: string;
+  accent: string;
+  videoSrc?: string;
+}[] = [];
 
-const featuredProjects = [projects[0], projects[1], projects[2]];
+// Resilient to the list shrinking: hardcoded indices crashed the home page
+// when projects were removed.
+const featuredProjects = projects.slice(0, 3);
 
 type WorkCategory = "reels" | "long-form" | "real-estate" | "social-media-ads" | "talking-head";
 
@@ -251,6 +218,7 @@ export function ProjectShowcase() {
   const activeProject = featuredProjects[activeProjectIndex];
 
   useEffect(() => {
+    if (featuredProjects.length < 2) return;
     const timer = window.setInterval(() => {
       setActiveProjectIndex((currentIndex) => (
         (currentIndex + 1) % featuredProjects.length
@@ -259,6 +227,9 @@ export function ProjectShowcase() {
 
     return () => window.clearInterval(timer);
   }, []);
+
+  // No projects, no section — rather than an empty frame or a one-dot carousel.
+  if (!activeProject) return null;
 
   return (
     <section className="work-showcase work-showcase-project" aria-label="Project showcase">

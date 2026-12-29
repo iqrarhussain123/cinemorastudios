@@ -43,12 +43,8 @@ export const bookingConfig: BookingConfig = {
   durationMinutes: 30,
   testimonials: [
     {
-      quote: "Cinemora helped us grow from 1,000 to 10,000 YouTube subscribers, with short-form content reaching 220,000 views.",
-      author: "Jan de Weerd, Spoken Wines",
-    },
-    {
-      quote: "Over 18 months, Success School grew from around $10K–$20K per month to reaching $100K months.",
-      author: "Tim Frey, Success School",
+      quote: "Cinemora became an extension of my podcast studio.",
+      author: "Alycia Chapman, Podcast Studio Founder",
     },
   ],
   accentColor: "#bed0b6",

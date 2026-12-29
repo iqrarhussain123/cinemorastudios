@@ -1,0 +1,108 @@
+[
+  {
+    "name": "Tim Frey",
+    "source": "Existing Cinemora repository client photograph",
+    "originalUrl": "public/assets/podcast-distribution/photos/tim-frey.png",
+    "localAvatar": "public/assets/podcast-distribution/avatars/tim-frey.webp",
+    "originalBytes": 895756,
+    "avatarBytes": 19998,
+    "dimensions": "384 × 384",
+    "format": "WebP"
+  },
+  {
+    "name": "Alycia Chapman",
+    "source": "Existing Cinemora repository client photograph",
+    "originalUrl": "public/assets/podcast-distribution/photos/alycia-chapman.jpg",
+    "localAvatar": "public/assets/podcast-distribution/avatars/alycia-chapman.webp",
+    "originalBytes": 24174,
+    "avatarBytes": 19952,
+    "dimensions": "384 × 384",
+    "format": "WebP"
+  },
+  {
+    "name": "Imran Younis",
+    "source": "https://tedxpalmjumeirah.com/founding-circle/",
+    "originalUrl": "https://tedxpalmjumeirah.com/assets/imran-younis-C6V74yeI.jpg",
+    "localAvatar": "public/assets/podcast-distribution/avatars/imran-younis.webp",
+    "originalBytes": 9424,
+    "avatarBytes": 15838,
+    "dimensions": "384 × 384",
+    "format": "WebP"
+  },
+  {
+    "name": "Sean Klitzner",
+    "source": "https://watch.plex.tv/person/sean-klitzner",
+    "originalUrl": "https://metadata-static.plex.tv/7/people/709416598f94e95b0ef3746fa7959da8.jpg",
+    "localAvatar": "public/assets/podcast-distribution/avatars/sean-klitzner.webp",
+    "originalBytes": 131782,
+    "avatarBytes": 27538,
+    "dimensions": "384 × 384",
+    "format": "WebP"
+  },
+  {
+    "name": "Steph Gorton",
+    "source": "https://stephgorton.com/",
+    "originalUrl": "https://startsuccessschool.com/wp-content/uploads/success-school-advisory/images/success-school-founders-tim-and-steph-frey-v2.webp",
+    "crop": {
+      "left": 450,
+      "top": 150,
+      "width": 420,
+      "height": 490
+    },
+    "localAvatar": "public/assets/podcast-distribution/avatars/steph-gorton.webp",
+    "originalBytes": 87018,
+    "avatarBytes": 24870,
+    "dimensions": "384 × 384",
+    "format": "WebP"
+  },
+  {
+    "name": "Adam Neumann",
+    "source": "https://en.wikipedia.org/wiki/Adam_Neumann",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Mr._Adam_Neumann%2C_Founder_WeWork_%28Start_Up_India_Participant%29_call_on_the_Prime_Minister%2C_Shri_Narendra_Modi%2C_in_New_Delhi_on_January_15%2C_2016_-_cropped.jpg",
+    "localAvatar": "public/assets/podcast-distribution/avatars/adam-neumann.webp",
+    "originalBytes": 71389,
+    "avatarBytes": 28890,
+    "dimensions": "384 × 384",
+    "format": "WebP"
+  },
+  {
+    "name": "John Stankey",
+    "source": "https://investors.att.com/corporate-governance/leadership/john-stankey-bio",
+    "originalUrl": "https://investors.att.com/~/media/Images/A/ATT-IR-V2/content-images/board/john-stankey-2026-bio.jpg",
+    "localAvatar": "public/assets/podcast-distribution/avatars/john-stankey.webp",
+    "originalBytes": 306099,
+    "avatarBytes": 33254,
+    "dimensions": "384 × 384",
+    "format": "WebP"
+  },
+  {
+    "name": "Felix Rieseberg",
+    "source": "https://github.com/felixrieseberg",
+    "originalUrl": "https://avatars.githubusercontent.com/u/1426799?v=4&s=800",
+    "localAvatar": "public/assets/podcast-distribution/avatars/felix-rieseberg.webp",
+    "originalBytes": 29160,
+    "avatarBytes": 29658,
+    "dimensions": "384 × 384",
+    "format": "WebP"
+  },
+  {
+    "name": "Anjney Midha",
+    "source": "https://a16z.com/author/anjney-midha/",
+    "originalUrl": "https://d1lamhf6l6yk6d.cloudfront.net/uploads/2023/07/Anjney-Midha-1.png",
+    "localAvatar": "public/assets/podcast-distribution/avatars/anjney-midha.webp",
+    "originalBytes": 257990,
+    "avatarBytes": 17384,
+    "dimensions": "384 × 384",
+    "format": "WebP"
+  },
+  {
+    "name": "David Clark",
+    "source": "https://www.vencap.com/the-team/",
+    "originalUrl": "https://www.vencap.com/wp-content/uploads/2025/04/David_clarke-1536x1024.jpg",
+    "localAvatar": "public/assets/podcast-distribution/avatars/david-clark.webp",
+    "originalBytes": 128420,
+    "avatarBytes": 19144,
+    "dimensions": "384 × 384",
+    "format": "WebP"
+  }
+]

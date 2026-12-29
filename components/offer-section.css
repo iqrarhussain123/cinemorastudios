@@ -161,15 +161,17 @@
   line-height: 0.9;
 }
 
+/* Sized for a full figure (121,000), not the two characters it held before. */
 .offer-roi-digit {
-  font-size: clamp(5rem, 11vw, 12rem);
+  font-size: clamp(2.6rem, 6.4vw, 6.4rem);
+  white-space: nowrap;
   font-weight: 800;
   letter-spacing: -0.065em;
   color: var(--pale-green);
 }
 
 .offer-roi-x {
-  font-size: clamp(2.5rem, 5vw, 5.5rem);
+  font-size: clamp(1.6rem, 3.2vw, 3.2rem);
   font-weight: 500;
   color: var(--soft-green);
   opacity: 0.6;
@@ -243,6 +245,15 @@
   margin-bottom: clamp(2.5rem, 4vw, 4rem);
 }
 
+/* States the ladder: the two entry offers sit above these retainers. */
+.offer-tracks-sub {
+  max-width: 62ch;
+  margin: clamp(1rem, 1.4vw, 1.4rem) 0 0;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.7;
+  color: #46574f;
+}
+
 .offer-tracks-intro h2 {
   max-width: 18ch;
   margin: clamp(1rem, 1.5vw, 1.5rem) 0 0;
@@ -304,11 +315,74 @@
   }
 }
 
-/* Tier grid — 4 columns */
+/* Tier grid — 3 retainer tiers */
 .tier-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: clamp(0.85rem, 1.4vw, 1.25rem);
+}
+
+/* ── Standalone add-on: one-time project, held apart from the retainers ── */
+.tier-addon {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) auto;
+  gap: clamp(18px, 3vw, 48px);
+  align-items: center;
+  margin-top: clamp(0.85rem, 1.4vw, 1.25rem);
+  padding: clamp(22px, 2.6vw, 34px);
+  border: 1px solid rgba(9, 46, 43, 0.14);
+  background: var(--paper, #fdfdfd);
+}
+
+.tier-addon-label {
+  margin: 0 0 8px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4b6a5c;
+}
+
+.tier-addon h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.tier-addon-price { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; }
+.tier-addon-price strong { font-size: clamp(1.4rem, 2.1vw, 1.9rem); font-weight: 600; letter-spacing: -0.05em; color: var(--ink); }
+.tier-addon-price span { font-size: 0.78rem; color: #5d6f66; }
+
+.tier-addon-items { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.tier-addon-items li { position: relative; padding-left: 20px; font-size: 0.88rem; line-height: 1.5; color: #46574f; }
+.tier-addon-items li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 9px; height: 1px; background: #4b6a5c; }
+
+.tier-addon-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: gap 200ms ease;
+}
+
+.tier-addon-cta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tier-addon-cta:hover { gap: 20px; }
+
+@media (max-width: 900px) {
+  .tier-addon { grid-template-columns: 1fr; align-items: start; }
+  .tier-addon-cta { width: 100%; justify-content: space-between; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tier-addon-cta, .tier-addon-cta:hover { transition: none; gap: 12px; }
 }
 
 .tier-card {

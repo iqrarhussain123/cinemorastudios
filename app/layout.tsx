@@ -1,3 +1,5 @@
+import { SiteInsights } from "@/components/site-insights";
+import { WhopAnalytics } from "@/components/whop-analytics";
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import { ScrollProgress } from "@/components/scroll-progress";
@@ -78,7 +80,6 @@ const structuredData = {
         { "@type": "Organization", name: "ThriveWorks360", url: "https://thriveworks360.com/home", sameAs: "https://www.linkedin.com/company/thriveworks360" },
         { "@type": "Organization", name: "Success School", url: "https://www.successschool.io/home" },
         { "@type": "Person", name: "Tim Frey", sameAs: "https://www.linkedin.com/in/timfrey", worksFor: { "@type": "Organization", name: "Success School" } },
-        { "@type": "Organization", name: "Spoken Wines", url: "https://spokenwines.com/" },
         { "@type": "Organization", name: "Zendor Properties", url: "https://www.zendorproperties.ae/", sameAs: "https://www.linkedin.com/company/zendorproperties" },
         { "@type": "Person", name: "Skylar Alexis", sameAs: "https://www.linkedin.com/in/skylaralexis" },
         { "@type": "Organization", name: "Hodder Borg", url: "https://hodderborg.com.au/" },
@@ -97,74 +98,6 @@ const structuredData = {
         "https://www.linkedin.com/in/cinemorastudios",
         "https://www.instagram.com/cinemorastudios/",
         "https://x.com/IqrarHussa16285",
-      ],
-    },
-    {
-      "@type": "Service",
-      "@id": "https://www.cinemorastudios.agency/#services",
-      name: "Brand Growth, Content, Web Development and AI Systems",
-      provider: { "@id": "https://www.cinemorastudios.agency/#business" },
-      areaServed: "Worldwide",
-      serviceType: [
-        "Personal Branding",
-        "Content Strategy",
-        "Video Production",
-        "Web Development",
-        "AI Automation",
-      ],
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.cinemorastudios.agency/#faqs",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Who will actually be working on our project?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Cinemora leads strategy and creative direction directly, with selected specialists supporting production, design, and delivery when the project scope needs it.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How do you communicate and manage work?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "We use clear milestones, regular check-ins, and one shared communication channel so decisions, feedback, and progress stay visible.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What do you need to start working together?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "A clear goal, access to relevant brand materials, and an initial discovery conversation are enough to shape the first plan.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What happens after launch?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "We can support refinement, optimization, and ongoing creative work after the first launch or campaign goes live.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can you handle branding, design and development?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. Engagements can cover strategy, branding, design, content, and implementation as one connected process.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What is the project investment?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Investment depends on scope, timeline, and support level. We provide a clear proposal before work begins.",
-          },
-        },
       ],
     },
   ],
@@ -262,6 +195,8 @@ export default function RootLayout({
         <ScrollProgress />
         <SectionReveal />
         {children}
+        <SiteInsights />
+        <WhopAnalytics />
       </body>
     </html>
   );

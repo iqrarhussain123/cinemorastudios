@@ -1,0 +1,80 @@
+{
+  "main_module": "worker.js",
+  "compatibility_date": "2026-05-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "jwt": "REPLACE_WITH_COMPLETION_JWT",
+    "config": {
+      "html_handling": "auto-trailing-slash",
+      "run_worker_first": true,
+      "not_found_handling": "404-page"
+    }
+  },
+  "bindings": [
+    {
+      "type": "r2_bucket",
+      "name": "MEDIA",
+      "bucket_name": "cinemora-studios-cms-media"
+    },
+    {
+      "type": "assets",
+      "name": "ASSETS"
+    },
+    {
+      "type": "d1",
+      "name": "INSIGHTS",
+      "id": "b7f4e78d-2bde-401a-adeb-c504c00b8854"
+    },
+    {
+      "type": "ratelimit",
+      "name": "BOOK_LIMIT",
+      "namespace_id": "353401",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    },
+    {
+      "type": "ratelimit",
+      "name": "FORM_LIMIT",
+      "namespace_id": "353402",
+      "simple": {
+        "limit": 12,
+        "period": 60
+      }
+    },
+    {
+      "type": "ratelimit",
+      "name": "STUDIO_LIMIT",
+      "namespace_id": "353403",
+      "simple": {
+        "limit": 80,
+        "period": 60
+      }
+    },
+    {
+      "type": "ratelimit",
+      "name": "CALENDAR_LIMIT",
+      "namespace_id": "353404",
+      "simple": {
+        "limit": 100,
+        "period": 60
+      }
+    },
+    {
+      "type": "ratelimit",
+      "name": "API_LIMIT",
+      "namespace_id": "353405",
+      "simple": {
+        "limit": 120,
+        "period": 60
+      }
+    }
+  ],
+  "keep_bindings": [
+    "secret_text",
+    "plain_text"
+  ]
+}

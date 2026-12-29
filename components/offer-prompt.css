@@ -1,0 +1,171 @@
+/* Scroll-triggered panel.
+   Square and flat, matching the side menu — the earlier rounded, shadowed
+   version read as a floating card. The two offers are numbered and sit in
+   their own full-bleed blocks so they read as two choices, not a list. */
+
+.offer-prompt {
+  --opm-sage: #bed0b6;
+  --opm-cream: #f2f4ef;
+  position: fixed;
+  z-index: 95;
+  right: 0;
+  bottom: 0;
+  width: min(400px, 100vw);
+  border: 1px solid rgb(190 208 182 / 24%);
+  border-right: 0;
+  border-bottom: 0;
+  background: #0b0d0c;
+  color: var(--opm-cream);
+  animation: offer-prompt-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.offer-prompt.is-closing { animation: offer-prompt-out 200ms ease both; }
+
+@keyframes offer-prompt-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes offer-prompt-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(10px); }
+}
+
+/* ── Head ── */
+.offer-prompt-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 52px 0 22px;
+  color: var(--opm-sage);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.offer-prompt-dot {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.offer-prompt-title {
+  margin: 0;
+  padding: 10px 22px 18px;
+  border-bottom: 1px solid rgb(190 208 182 / 24%);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  color: #fff;
+}
+
+.offer-prompt-title em { font-style: italic; color: var(--opm-sage); }
+
+.offer-prompt-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #8e9a89;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.offer-prompt-close svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.offer-prompt-close:hover { background: rgb(190 208 182 / 14%); color: #fff; }
+.offer-prompt-close:focus-visible { outline: 2px solid var(--opm-sage); outline-offset: -2px; }
+
+/* ── The two offers: full-bleed blocks, numbered, ruled apart ── */
+.offer-prompt-list { margin: 0; padding: 0; list-style: none; }
+
+.offer-prompt-list li + li { border-top: 1px solid rgb(190 208 182 / 24%); }
+
+.offer-prompt-list a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0 14px;
+  padding: 18px 22px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 170ms ease;
+}
+
+.offer-prompt-index {
+  align-self: start;
+  padding-top: 2px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #7f8c7a;
+  transition: color 170ms ease;
+}
+
+.offer-prompt-name {
+  display: block;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.offer-prompt-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 9px;
+  margin-top: 5px;
+  font-size: 0.78rem;
+}
+
+.offer-prompt-price { color: var(--opm-sage); font-weight: 700; }
+.offer-prompt-trial { color: #a9bda2; }
+
+.offer-prompt-arrow {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--opm-sage);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 180ms ease;
+}
+
+.offer-prompt-list a:hover,
+.offer-prompt-list a:focus-visible { background: rgb(190 208 182 / 9%); }
+.offer-prompt-list a:hover .offer-prompt-index { color: var(--opm-sage); }
+.offer-prompt-list a:hover .offer-prompt-arrow { transform: translateX(5px); }
+.offer-prompt-list a:focus-visible { outline: 2px solid var(--opm-sage); outline-offset: -2px; }
+
+@media (max-width: 760px) {
+  .offer-prompt { width: 100vw; border-left: 0; }
+  .offer-prompt-title { font-size: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-prompt, .offer-prompt.is-closing { animation: none; }
+  .offer-prompt-arrow, .offer-prompt-list a { transition: none; }
+  .offer-prompt-list a:hover .offer-prompt-arrow { transform: none; }
+}

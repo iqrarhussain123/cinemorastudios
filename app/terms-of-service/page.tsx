@@ -1,3 +1,4 @@
+import { CopyrightYear } from "@/components/copyright-year";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -61,7 +62,7 @@ export default function TermsOfServicePage() {
         <section>
           <h2>4. Intellectual property</h2>
           <p>
-            Unless otherwise stated, the website's design, text, graphics, branding, media, and other content belong to
+            Unless otherwise stated, the website’s design, text, graphics, branding, media, and other content belong to
             Cinemora Studios or its licensors and are protected by applicable intellectual-property laws. Client-project
             ownership and licences are governed by the applicable project agreement.
           </p>
@@ -80,7 +81,7 @@ export default function TermsOfServicePage() {
         <section>
           <h2>6. Disclaimers</h2>
           <p>
-            The website and booking service are provided on an "as available" basis. We make no guarantee that the
+            The website and booking service are provided on an “as available” basis. We make no guarantee that the
             website will always be uninterrupted, error-free, or suitable for a particular purpose. Portfolio examples
             and general statements do not guarantee specific commercial, marketing, financial, or business results.
           </p>
@@ -127,7 +128,7 @@ export default function TermsOfServicePage() {
 
       <footer className="post-footer-legal legal-footer" aria-label="Legal links">
         <div className="post-footer-legal-primary">
-          <span>&copy; {new Date().getFullYear()} All Rights Reserved, Cinemora Studios</span>
+          <span>&copy; <CopyrightYear /> All Rights Reserved, Cinemora Studios</span>
           <Link href="/privacy-policy">Privacy Policy</Link>
         </div>
         <nav className="post-footer-legal-right">

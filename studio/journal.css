@@ -1,0 +1,106 @@
+@import "../lib/blocks.css";
+@import "../components/site-insights.css";
+:root {
+  --font-manrope: Studio;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  padding: 0 6vw;
+  color: #092c27;
+  background: #f9f8f1;
+  font:
+    18px/1.7 Studio,
+    sans-serif;
+}
+header,
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #cad5cc;
+  padding: 28px 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+header a:first-child {
+  font-size: 22px;
+  letter-spacing: -1px;
+}
+footer {
+  border-top: 1px solid #cad5cc;
+  border-bottom: 0;
+}
+main {
+  max-width: 800px;
+  margin: 8vh auto 12vh;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+h1,
+h2 {
+  font-size: clamp(42px, 6vw, 84px);
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+  margin: 0.25em 0;
+}
+h2 {
+  margin-top: 1.5em;
+  font-size: 36px;
+}
+small {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 12px;
+}
+.lead {
+  font-size: 1.25em;
+  color: #49645a;
+  margin-bottom: 2em;
+}
+img,
+video {
+  width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 16px;
+}
+.button,
+header a:last-child {
+  display: inline-block;
+  background: #0c342e;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 28px;
+}
+blockquote {
+  border-left: 4px solid #829f77;
+  padding-left: 24px;
+  margin-left: 0;
+  font-size: 1.3em;
+}
+p {
+  white-space: pre-line;
+}
+.story {
+  display: block;
+  border-top: 1px solid #ccd8cb;
+  padding-bottom: 30px;
+}
+main {
+  overflow-wrap: anywhere;
+}
+
+main .cs-block.cs-plain {
+  background: transparent;
+}
+main .cs-block.cs-plain > div {
+  max-width: 100%;
+}
